@@ -87,6 +87,8 @@ def generate_target_weights(
     cash_ticker: str = "BIL",
     cov_window_days: int = 126,
     daily_returns: pd.DataFrame | None = None,
+    use_conditional_score: bool = True,
+    use_momentum_filter: bool = True,
 ) -> pd.DataFrame:
     """Combine conditional-regime returns and momentum into asset scores,
     convert to inverse-vol-scaled weights capped at max_asset_weight, scale
@@ -94,24 +96,39 @@ def generate_target_weights(
     unallocated weight in the cash ticker. Returns a DataFrame of monthly
     target weights, one row per decision_month_end, one column per ticker
     including the cash ticker.
+
+    `use_conditional_score` / `use_momentum_filter` / passing `daily_returns`
+    (which turns vol targeting on) exist to reproduce the A1-A4 ablation
+    ladder from handbook section 5.6 without duplicating this function:
+    A1 (inverse-vol only) = both False, no daily_returns; A2 (+ conditional)
+    = use_conditional_score only; A3 (+ momentum) = both True; A4 (+ VIX
+    scaling) = both True plus daily_returns.
     """
     tickers = [c for c in returns.columns if c != cash_ticker]
     max_weight = config["max_asset_weight"]
     cw = config["conditional_score_weight"]
     mw = config["momentum_score_weight"]
 
-    conditional_raw = conditional_regime_returns(returns[tickers], regime)
-    conditional_score = expanding_zscore(conditional_raw, min_periods=12)
-
     momentum_cols = [f"momentum_12_1_{t}" for t in tickers]
     momentum = features[momentum_cols].rename(columns=lambda c: c.replace("momentum_12_1_", ""))
-    momentum_score = cross_sectional_zscore(momentum)
 
     vol_cols = [f"vol_63d_{t}" for t in tickers]
     vol = features[vol_cols].rename(columns=lambda c: c.replace("vol_63d_", ""))
 
-    combined_score = cw * conditional_score + mw * momentum_score
-    eligible = (momentum > 0).astype(float)
+    if use_conditional_score and use_momentum_filter:
+        conditional_raw = conditional_regime_returns(returns[tickers], regime)
+        conditional_score = expanding_zscore(conditional_raw, min_periods=12)
+        momentum_score = cross_sectional_zscore(momentum)
+        combined_score = cw * conditional_score + mw * momentum_score
+    elif use_conditional_score:
+        conditional_raw = conditional_regime_returns(returns[tickers], regime)
+        combined_score = expanding_zscore(conditional_raw, min_periods=12)
+    elif use_momentum_filter:
+        combined_score = cross_sectional_zscore(momentum)
+    else:
+        combined_score = pd.DataFrame(1.0, index=momentum.index, columns=momentum.columns)
+
+    eligible = (momentum > 0).astype(float) if use_momentum_filter else pd.DataFrame(1.0, index=momentum.index, columns=momentum.columns)
     raw_weight = combined_score.clip(lower=0) * eligible / vol
 
     weights = pd.DataFrame(0.0, index=features.index, columns=list(returns.columns))
