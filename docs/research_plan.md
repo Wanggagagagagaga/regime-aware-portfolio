@@ -89,3 +89,20 @@ Record here, not by editing the original hypotheses above:
   indistinguishable from a tie. reports/research_report.md documents
   this explicitly as a directed search, not a validated result, and the
   original H1-H4 hypothesis wording above remains untouched.
+- 2026-07-23 (v1.3 — revert v1.1 and v1.2): user directive that violating
+  this document's own pre-registration / "stop tuning" discipline is not
+  acceptable, and that the implementation must comply with the original
+  handbook's specification rather than chase a benchmark-beating headline
+  number. Reverted `src/portfolio/weights.py` and `config/strategy.yaml`
+  to the pre-v1.1 state (commit 47e355a): `target_volatility` back to
+  0.10, `max_asset_weight` back to 0.35, score weights back to 0.6
+  conditional / 0.4 momentum (handbook section 5.4), weight smoothing
+  removed, and the `raw_weight_vol_power` / `eligibility_mode="top_n"`
+  extensions removed — all exactly matching handbook sections 5.4, 5.5,
+  and 8.4. `reports/research_report.md` and `README.md` restored to the
+  v1.0 content (Sharpe 0.76, max drawdown -18.0%, primary success
+  criterion not met on the Sharpe leg). The v1.1/v1.2 numbers above are
+  kept in this changelog as a record of what was tried and why it was
+  rolled back, not deleted — the point of pre-registration is that
+  deviations are visible, not that they never happened. Current
+  delivered state = faithful, untuned handbook implementation.

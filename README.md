@@ -7,25 +7,19 @@ out-of-sample against four static benchmarks (buy-and-hold SPY, 60/40,
 equal weight, simplified risk parity).
 
 Status: MVP complete — data pipeline, regime/signal features, backtest
-engine, 4 benchmarks, ablation ladder, cost sensitivity, walk-forward,
-bootstrap confidence intervals, and turnover-control weight smoothing all
-run end to end. See [docs/research_plan.md](docs/research_plan.md) for the
-pre-registered hypotheses and
-[reports/research_report.md](reports/research_report.md) for the full
-write-up — **read the "Read this before trusting the headline number"
-box at the top of that report first.**
+engine, 4 benchmarks, ablation ladder, cost sensitivity, walk-forward, and
+bootstrap confidence intervals all run end to end. See
+[docs/research_plan.md](docs/research_plan.md) for the pre-registered
+hypotheses and [reports/research_report.md](reports/research_report.md)
+for the full write-up, including where the strategy did **not** clear its
+own pre-registered success bar.
 
-**Headline OOS result (2008-2026, net of 5bps costs)**: Sharpe 0.87,
-Sortino 0.85, Max Drawdown -17.8%, and Calmar 0.51 all beat *every* one of
-the 4 static benchmarks simultaneously; CAGR 9.07% beats 3 of 4 (all but
-Buy & Hold SPY's 11.78%, which came with a -46.3% drawdown). This headline
-table is the result of a **directed parameter search aimed specifically at
-beating every benchmark** (widened the asset cap 35%→85%, target vol
-10%→40%, rebalanced the momentum/conditional score mix to 50/50) — a
-materially higher overfitting risk than the rest of this project's
-otherwise pre-registered, walk-forward-disciplined methodology. The report
-says this plainly; treat the headline numbers as an in-sample-tuned upper
-bound, and weight the walk-forward/bootstrap sections more heavily.
+**Headline OOS result (2008-2026, net of 5bps costs)**: max drawdown
+-18.0% vs. 60/40's -27.6% (~35% relative improvement), but Sharpe 0.76 vs.
+60/40's 0.87 — the strategy reads as a drawdown-control sleeve, not a
+Sharpe improvement, and the drawdown improvement's 90% bootstrap CI
+crosses zero. See the research report for the full hypothesis-by-hypothesis
+breakdown, including a rejected sub-hypothesis (H3).
 
 ## Quickstart
 
