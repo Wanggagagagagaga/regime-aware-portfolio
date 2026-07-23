@@ -50,3 +50,10 @@ parameter search is allowed after the final test window is opened — see
 Record here, not by editing the original hypotheses above:
 
 - 2026-07-23: initial research plan committed, MVP implementation started.
+- 2026-07-23: MVP complete — data pipeline, features, backtest engine,
+  benchmarks, ablation ladder, cost sensitivity, walk-forward, and
+  bootstrap CIs all run end to end via `./reproduce.sh`. Findings written
+  up in reports/research_report.md. Primary success criterion (H2) not
+  met on the Sharpe leg; H3 rejected as originally stated (momentum
+  helped return, not drawdown — VIX scaling did the drawdown work). No
+  hypothesis wording above was altered after seeing these results.

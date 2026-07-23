@@ -41,13 +41,7 @@ def load_data():
 try:
     features, nav_curves, weights, summary, turnover = load_data()
 except FileNotFoundError:
-    st.error(
-        "No processed results found. Run:\n\n"
-        "```\npython -m src.data.download_market --config config/assets.yaml\n"
-        "python -m src.data.download_macro --config config/assets.yaml\n"
-        "python -m src.pipeline.build_features --config config/strategy.yaml\n"
-        "python -m src.pipeline.run_backtest --config config/strategy.yaml\n```"
-    )
+    st.error("No processed results found. Run `./reproduce.sh` first.")
     st.stop()
 
 regime = features["regime"]

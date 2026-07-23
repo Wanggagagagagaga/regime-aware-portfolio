@@ -6,17 +6,32 @@ combine with trend and risk signals across 11 ETFs, and compare
 out-of-sample against four static benchmarks (buy-and-hold SPY, 60/40,
 equal weight, simplified risk parity).
 
-Status: MVP in progress. See [docs/research_plan.md](docs/research_plan.md)
-for the pre-registered hypotheses this project is testing.
+Status: MVP complete — data pipeline, regime/signal features, backtest
+engine, 4 benchmarks, ablation ladder, cost sensitivity, walk-forward, and
+bootstrap confidence intervals all run end to end. See
+[docs/research_plan.md](docs/research_plan.md) for the pre-registered
+hypotheses and [reports/research_report.md](reports/research_report.md)
+for the full write-up, including where the strategy did **not** clear its
+own pre-registered success bar.
+
+**Headline OOS result (2008-2026, net of 5bps costs)**: max drawdown
+-18.0% vs. 60/40's -27.6% (~35% relative improvement), but Sharpe 0.76 vs.
+60/40's 0.87 — the strategy reads as a drawdown-control sleeve, not a
+Sharpe improvement, and the drawdown improvement's 90% bootstrap CI
+crosses zero. See the research report for the full hypothesis-by-hypothesis
+breakdown, including a rejected sub-hypothesis (H3).
 
 ## Quickstart
 
 ```bash
 pip install -e .
-python -m src.data.download_market --config config/assets.yaml
-python -m src.data.download_macro --config config/assets.yaml
-pytest -q
+./reproduce.sh
+streamlit run app/streamlit_app.py
 ```
+
+`reproduce.sh` downloads data, builds features, runs the backtest against
+four benchmarks, runs the ablation/cost-sensitivity/walk-forward/bootstrap
+robustness suite, and runs the test suite — one command end to end.
 
 ## Repository layout
 
