@@ -1,0 +1,24 @@
+tickers:
+  SPY: {role: "US large cap core", listed_since: "1993-01"}
+  QQQ: {role: "growth / rate sensitive", listed_since: "1999-03"}
+  IWM: {role: "US small cap, cycle sensitive", listed_since: "2000-05"}
+  EFA: {role: "developed ex-US", listed_since: "2001-08"}
+  EEM: {role: "emerging markets", listed_since: "2003-04"}
+  IEF: {role: "7-10y UST, mid duration defensive", listed_since: "2002-07"}
+  TLT: {role: "long duration UST", listed_since: "2002-07"}
+  TIP: {role: "inflation protection", listed_since: "2003-12"}
+  GLD: {role: "safe haven / real rate exposure", listed_since: "2004-11"}
+  DBC: {role: "broad commodities", listed_since: "2006-02"}
+  BIL: {role: "cash proxy / risk-off", listed_since: "2007-05"}
+
+backtest_start: "2008-01-01"
+cash_ticker: "BIL"
+
+macro_series:
+  CPIAUCSL: {category: "inflation", frequency: "monthly", transform: "yoy_pct_change"}
+  INDPRO: {category: "growth", frequency: "monthly", transform: "yoy_pct_change"}
+  UNRATE: {category: "labor", frequency: "monthly", transform: "3m_change"}
+  FEDFUNDS: {category: "policy_rate", frequency: "monthly", transform: "level_and_3m_change"}
+  DGS10: {category: "yield_curve", frequency: "daily", transform: "month_end"}
+  DGS2: {category: "yield_curve", frequency: "daily", transform: "month_end"}
+  VIXCLS: {category: "market_stress", frequency: "daily", transform: "month_end_zscore"}

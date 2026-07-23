@@ -1,0 +1,22 @@
+[project]
+name = "regime-aware-portfolio"
+version = "0.1.0"
+description = "Regime-aware multi-asset portfolio research and backtesting system"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "statsmodels>=0.14",
+    "scikit-learn>=1.3",
+    "plotly>=5.18",
+    "streamlit>=1.30",
+    "yfinance>=0.2",
+    "requests>=2.31",
+    "pyarrow>=14.0",
+    "pyyaml>=6.0",
+    "pytest>=7.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

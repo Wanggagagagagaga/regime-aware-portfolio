@@ -1,0 +1,52 @@
+# Research Plan
+
+Pre-registered before any backtest is run. Hypotheses may be revisited after
+results are seen, but the original statements and the reasons for any change
+must be preserved here, not silently edited away.
+
+## Research question
+
+Do conditional returns and risk of different asset classes differ in stable
+ways across macro growth/inflation regimes? Can a regime-aware allocation
+that exploits these differences improve risk-adjusted return or downside
+risk after transaction costs, relative to static benchmarks?
+
+## Hypotheses
+
+| ID | Hypothesis | Falsifiable statement | Validation |
+|----|------------|------------------------|------------|
+| H1 | Conditional difference | Forward 1-month return and volatility by asset class differ significantly across growth-inflation regimes | Per-regime mean, confidence interval, bootstrap difference |
+| H2 | Risk improvement | Regime-aware portfolio reduces max drawdown or downside deviation vs. static 60/40 | OOS max drawdown, Sortino, Calmar |
+| H3 | Trend complementarity | Adding a 12-1 month momentum filter reduces losses during regime transitions | Ablation with/without momentum filter |
+| H4 | Valid after costs | Conclusions do not fully disappear under 5-20 bps one-way transaction cost assumptions | Cost sensitivity and turnover analysis |
+
+## Success / failure criteria (locked before the final test window opens)
+
+- **Primary success**: OOS max drawdown at least 15% better (relative) than
+  60/40, and cost-adjusted Sharpe not worse than 60/40.
+- **Secondary success**: at least 2 of 3 walk-forward windows show better
+  downside risk than 60/40.
+- **Stability**: core conclusions do not reverse as one-way cost moves from
+  5 bps to 20 bps.
+- **Failure**: any edge is explained by a single crisis month, a single
+  asset, or a single parameter choice; OOS results fail decisively; turnover
+  cannot be explained.
+
+Failing to beat the benchmark is an acceptable outcome if the report
+honestly explains why the regime signal did not generalize. No further
+parameter search is allowed after the final test window is opened — see
+"stop tuning" rule in the implementation notes.
+
+## Sample split
+
+| Period | Window | Purpose |
+|--------|--------|---------|
+| Development | 2008-01 to 2015-12 | Exploration and coding |
+| Validation | 2016-01 to 2019-12 | Selecting a small number of preset parameters |
+| Final test | 2020-01 to present | Run once only, after methodology is frozen |
+
+## Change log
+
+Record here, not by editing the original hypotheses above:
+
+- 2026-07-23: initial research plan committed, MVP implementation started.

@@ -1,0 +1,29 @@
+strategy:
+  rebalance_frequency: monthly
+  execution_lag_periods: 1
+  target_volatility: 0.10
+  max_asset_weight: 0.35
+  minimum_cash_weight: 0.00
+  transaction_cost_bps: 5
+  momentum_lookback_months: 12
+  skip_recent_months: 1
+  volatility_window_days: 63
+  macro_release_lag_months: 1
+  regime_trend_window_months: 6
+  vix_stress_zscore: 1.5
+  vix_stress_scale_cap: 0.70
+  conditional_score_weight: 0.6
+  momentum_score_weight: 0.4
+  random_seed: 42
+
+sample_split:
+  development: ["2008-01-01", "2015-12-31"]
+  validation: ["2016-01-01", "2019-12-31"]
+  final_test: ["2020-01-01", null]
+
+robustness_grid:
+  regime_trend_window_months: [3, 6, 12]
+  volatility_window_days: [42, 63, 126]
+  target_volatility: [0.08, 0.10, 0.12]
+  transaction_cost_bps: [0, 5, 10, 20]
+  max_asset_weight: [0.25, 0.35, 0.50]
