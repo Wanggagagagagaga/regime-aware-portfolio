@@ -55,6 +55,23 @@ def normalize_and_cap(raw_weight: pd.Series, max_weight: float, max_iter: int = 
     return w.clip(upper=max_weight)
 
 
+def smooth_weights(weights: pd.DataFrame, alpha: float) -> pd.DataFrame:
+    """Exponentially smooth target weights across time to control turnover:
+    smoothed_t = alpha * raw_t + (1-alpha) * smoothed_{t-1}. alpha=1.0 is a
+    no-op. This is a standard turnover-control technique applied after the
+    score/signal is computed — it does not change what the model believes,
+    only how fast it acts on belief changes, so it does not introduce
+    look-ahead (each row only ever uses raw_t and the already-realized
+    smoothed_{t-1}).
+    """
+    if alpha >= 1.0:
+        return weights
+    smoothed = weights.copy()
+    for i in range(1, len(smoothed)):
+        smoothed.iloc[i] = alpha * weights.iloc[i] + (1 - alpha) * smoothed.iloc[i - 1]
+    return smoothed
+
+
 def apply_vol_target(
     risky_weights: pd.Series,
     cov_matrix: pd.DataFrame,
@@ -148,5 +165,9 @@ def generate_target_weights(
 
         weights.loc[t, risky.index] = risky.values
         weights.loc[t, cash_ticker] = max(0.0, 1.0 - risky.sum())
+
+    smoothing_alpha = config.get("weight_smoothing_alpha", 1.0)
+    if smoothing_alpha < 1.0:
+        weights = smooth_weights(weights, smoothing_alpha)
 
     return weights

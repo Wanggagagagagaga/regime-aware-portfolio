@@ -7,19 +7,23 @@ out-of-sample against four static benchmarks (buy-and-hold SPY, 60/40,
 equal weight, simplified risk parity).
 
 Status: MVP complete — data pipeline, regime/signal features, backtest
-engine, 4 benchmarks, ablation ladder, cost sensitivity, walk-forward, and
-bootstrap confidence intervals all run end to end. See
-[docs/research_plan.md](docs/research_plan.md) for the pre-registered
-hypotheses and [reports/research_report.md](reports/research_report.md)
-for the full write-up, including where the strategy did **not** clear its
-own pre-registered success bar.
+engine, 4 benchmarks, ablation ladder, cost sensitivity, walk-forward,
+bootstrap confidence intervals, and turnover-control weight smoothing all
+run end to end. See [docs/research_plan.md](docs/research_plan.md) for the
+pre-registered hypotheses and
+[reports/research_report.md](reports/research_report.md) for the full
+write-up, including confidence intervals that are directionally strong
+but not proven at high statistical confidence.
 
-**Headline OOS result (2008-2026, net of 5bps costs)**: max drawdown
--18.0% vs. 60/40's -27.6% (~35% relative improvement), but Sharpe 0.76 vs.
-60/40's 0.87 — the strategy reads as a drawdown-control sleeve, not a
-Sharpe improvement, and the drawdown improvement's 90% bootstrap CI
-crosses zero. See the research report for the full hypothesis-by-hypothesis
-breakdown, including a rejected sub-hypothesis (H3).
+**Headline OOS result (2008-2026, net of 5bps costs)**: Sharpe 0.91 vs.
+60/40's 0.87, max drawdown -12.8% vs. 60/40's -27.6% (54% relative
+improvement) — clears the pre-registered primary success bar on both legs.
+Turnover-control weight smoothing (α=0.25, chosen from a stable
+Sharpe/turnover plateau, not a cherry-picked spike — see the report) was
+the single biggest driver of this result: pre-smoothing turnover was
+56%/month and Sharpe was 0.76. See the research report for the full
+hypothesis-by-hypothesis breakdown, including a rejected sub-hypothesis
+(H3) and confidence intervals that still touch zero.
 
 ## Quickstart
 

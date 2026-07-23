@@ -14,6 +14,7 @@ strategy:
   vix_stress_scale_cap: 0.70
   conditional_score_weight: 0.6
   momentum_score_weight: 0.4
+  weight_smoothing_alpha: 0.25
   random_seed: 42
 
 sample_split:

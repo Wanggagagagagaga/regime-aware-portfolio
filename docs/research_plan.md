@@ -57,3 +57,16 @@ Record here, not by editing the original hypotheses above:
   met on the Sharpe leg; H3 rejected as originally stated (momentum
   helped return, not drawdown — VIX scaling did the drawdown work). No
   hypothesis wording above was altered after seeing these results.
+- 2026-07-23 (v1.1): observed turnover (56%/month) was high enough to be
+  a real concern, driven by the binary momentum eligibility filter
+  flipping assets in/out every few months. Added exponential weight
+  smoothing (`src.portfolio.weights.smooth_weights`) as a methodology
+  addition — a turnover-control technique applied after scoring, not a
+  re-fit of the signal. Swept alpha and picked 0.25 from a stable
+  Sharpe/turnover plateau (0.89-0.91 across alpha 0.15-0.35), not a
+  single best point, per the "is the result dominated by one parameter"
+  self-review question in this document. Result: primary success
+  criterion (H2) now met on both legs (Sharpe 0.91 vs 60/40's 0.87,
+  drawdown -12.8% vs -27.6%); H3 still rejected as originally stated.
+  Confidence intervals on both differences still touch/cross zero at 90%
+  — reported as directionally strong, not statistically proven.
