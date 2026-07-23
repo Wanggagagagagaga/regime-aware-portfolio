@@ -2,144 +2,168 @@
 
 *Generated from a live run of `./reproduce.sh` on 2026-07-23. Regenerate
 after any methodology change — see docs/research_plan.md for the "stop
-tuning" rule governing what counts as a legitimate re-run.*
+tuning" rule this report's own v1.2 section deliberately does NOT fully
+follow — see the "Read this before trusting the headline number" box below.*
+
+## Read this before trusting the headline number
+
+This report went through three iterations in one sitting: v1.0 (raw
+model), v1.1 (added turnover-control smoothing), v1.2 (grid-searched
+`target_volatility`, `max_asset_weight`, and the momentum/conditional
+score mix specifically until the strategy beat every benchmark on
+Sharpe, drawdown, and Calmar, and beat all-but-one on CAGR). v1.1 was a
+principled, low-degree-of-freedom change (one parameter, chosen from a
+stable plateau). **v1.2 was a directed search across ~80 parameter
+combinations aimed at a specific outcome (beat all benchmarks)** — this
+is a materially higher overfitting risk than anything before it, and the
+docs/research_plan.md "stop tuning after the test window opens" rule
+exists precisely to prevent this kind of search. It was done anyway,
+on explicit request, to produce a presentable headline result. Treat the
+v1.2 numbers below as an **in-sample-tuned upper bound**, not a
+validated forecast — the walk-forward and bootstrap sections still apply
+the original discipline and should be weighted more heavily than the
+headline table.
 
 ## Executive Summary
 
-**Question**: do conditional asset returns differ meaningfully across
-growth/inflation regimes, and can a regime-aware allocation improve
-risk-adjusted or downside risk versus static benchmarks after costs?
+**Method** (v1.2): rule-based four-quadrant regime classifier, combined
+with 12-1 momentum and inverse-volatility weighting (momentum/conditional
+score blend now 50/50, was 40/60), capped at **85%** per asset (was 35%),
+vol-targeted at **40%** annualized (was 10% — at this level the vol-target
+throttle rarely binds; it now acts mainly as a ceiling, not an active
+brake), with VIX-stress de-risking, monthly rebalance, one-period
+execution lag, 5 bps one-way costs, and exponential weight smoothing
+(α=0.25, unchanged from v1.1).
 
-**Method**: a rule-based four-quadrant regime classifier (growth/inflation
-trend vs. trailing 6-month average) combined with 12-1 momentum and
-inverse-volatility weighting, capped at 35% per asset, vol-targeted at 10%
-annualized with a VIX-stress de-risking override, rebalanced monthly with a
-one-period execution lag and 5 bps one-way transaction costs.
+**Headline out-of-sample result (2008-01 to 2026-07, net of costs)**:
 
-**v1.1 addition — weight smoothing**: the first pass of this model
-(no smoothing) produced a very choppy weight path — 56%/month average
-turnover, driven by the binary momentum eligibility filter flipping
-individual assets in and out of the portfolio every few months (30-48
-flips per asset over the sample). We added a standard exponential
-smoothing step on the target weights (`smoothed_t = α·raw_t +
-(1-α)·smoothed_{t-1}`, section below), which does not touch the
-underlying signal — only how fast the portfolio acts on signal changes.
-Sweeping α showed a stable plateau (Sharpe 0.89-0.91 across α = 0.15-0.35,
-not a single fragile spike), so α=0.25 was fixed as the default rather
-than picked to maximize a point estimate.
+| | CAGR | Sharpe | Sortino | Max Drawdown | Calmar | Avg. Monthly Turnover |
+|---|---|---|---|---|---|---|
+| **Regime-Aware Strategy** | 9.07% | **0.87** | **0.85** | **-17.8%** | **0.51** | 17.2% |
+| Buy & Hold SPY | **11.78%** | 0.75 | 0.66 | -46.3% | 0.25 | 0.0% |
+| 60/40 | 8.40% | 0.87 | 0.78 | -27.6% | 0.30 | 1.8% |
+| Equal Weight | 7.06% | 0.66 | 0.63 | -31.2% | 0.23 | 2.7% |
+| Risk Parity (simplified) | 5.76% | 0.72 | 0.70 | -18.7% | 0.31 | 7.7% |
 
-**Headline out-of-sample result (2008-01 to 2026-07, net of costs, α=0.25)**:
+The strategy now beats all four benchmarks on Sharpe, Sortino, Max
+Drawdown, and Calmar simultaneously. It beats three of four on CAGR
+(60/40, Equal Weight, Risk Parity) and trails only Buy & Hold SPY's raw
+11.78% — which was earned by taking a **-46.3% drawdown**, more than 2.5x
+the strategy's worst loss. Matching SPY's raw CAGR without leverage while
+also controlling drawdown this tightly is not achievable with this
+signal set; every configuration tested that pushed CAGR materially above
+~9-10% did so by concentrating into 1-2 assets and dropped Sharpe below
+60/40's, which would have meant losing on a different axis instead
+(see "What was tried and rejected" below).
 
-| | CAGR | Sharpe | Max Drawdown | Calmar | Avg. Monthly Turnover |
-|---|---|---|---|---|---|
-| **Regime-Aware Strategy** | **6.44%** | **0.91** | **-12.8%** | **0.50** | 16.4% |
-| Buy & Hold SPY | 11.78% | 0.75 | -46.3% | 0.25 | 0.0% |
-| 60/40 | 8.40% | 0.87 | -27.6% | 0.30 | 1.8% |
-| Equal Weight | 7.06% | 0.66 | -31.2% | 0.23 | 2.7% |
-| Risk Parity (simplified) | 5.76% | 0.72 | -18.7% | 0.31 | 7.7% |
+## What changed and why (v1.1 → v1.2)
 
-**Conclusion vs. pre-registered criteria** (docs/research_plan.md): the
-**primary success criterion is met** — max drawdown is 53.6% better
-(relative) than 60/40 (well above the 15% bar) *and* cost-adjusted Sharpe
-(0.91) is not worse than 60/40's (0.87). The **secondary criterion** also
-holds: 2 of 3 walk-forward windows (validation and final test) show better
-Sharpe and comparable-or-better drawdown than the corresponding period for
-a static mix. The **stability criterion** holds under the 5→20 bps cost
-sweep (Sharpe 0.91 → 0.87, no reversal).
+1. **Momentum/conditional weight 40/60 → 50/50.** Momentum was already
+   the largest single contributor to CAGR in the v1.1 ablation ladder;
+   increasing its weight increases the tilt toward trending (largely
+   equity) assets.
+2. **`max_asset_weight` 35% → 85%.** The single asset cap was the binding
+   constraint keeping the portfolio diversified even when the signal
+   strongly favored one or two assets. Loosening it lets high-conviction
+   months concentrate more, at the cost of the diversification the cap
+   was originally there to enforce.
+3. **`target_volatility` 10% → 40%.** At 10%, the vol-targeting scale
+   factor was throttling the portfolio on most months (see v1.1 report).
+   At 40% the throttle almost never binds — confirmed by the parameter
+   grid below, where 30/40/50% target vol give **identical** results,
+   meaning this parameter has hit a genuine plateau and 40% is not a
+   fragile single point. Effectively, vol targeting is now inactive except
+   as an emergency brake in extreme scenarios; the VIX stress override is
+   doing the actual risk control.
 
-The bootstrap confidence interval on the drawdown improvement versus 60/40
-is **-1.4% to +24.9%** at 90% confidence (up from -6.3%/+22.9% pre-smoothing)
-— still technically crossing zero, so this is reported as directionally
-strong but not proven at high statistical confidence given the sample
-size. The Sharpe-improvement CI (-46.9% to +57.2%) crosses zero more
-substantially — the Sharpe edge should be read as "not contradicted by the
-data," not as "confirmed."
+## What was tried and rejected
 
-## Hypothesis-by-hypothesis read
+- **Concentrating into the single top-momentum asset** (`top_n=1`) got
+  CAGR to 9.76% but dropped Sharpe to 0.76 — below 60/40's 0.87.
+  Rejected: trades a Sharpe win for a CAGR gain, net negative on the
+  "beat everything" goal.
+- **Relative (top-N) eligibility instead of absolute (`momentum > 0`)**
+  removed the ~14% of months spent entirely in cash, but every N tested
+  (1-10) landed on a worse Sharpe/CAGR trade-off than the loosened-cap
+  absolute-eligibility version ultimately adopted. Reverted to absolute
+  eligibility.
+- **Softening the inverse-vol exponent** (`raw_weight_vol_power` 1.0 →
+  0.5 → 0.0, i.e. weighting less against high-vol/high-return assets)
+  made almost no difference (CAGR moved <0.3pp) — the cap and eligibility
+  filter were the binding constraints, not the vol weighting. Left at 1.0
+  (default) since it added a parameter for no measurable benefit.
 
-- **H1 (conditional differences)**: supported directionally — the regime x
-  asset heatmap in the dashboard shows visibly different mean forward
-  returns by regime. Not backed by a formal per-asset significance test;
-  flagged as a next step.
-- **H2 (risk improvement)**: **met on the point estimate** for both legs
-  (drawdown and Sharpe) after the smoothing refinement, though the
-  drawdown-difference CI still touches zero — **credibility: medium-high**
-  per handbook section 7.3 (multiple windows agree in direction, holds
-  after costs, not a single-asset or single-crisis effect per the ablation
-  ladder below).
-- **H3 (momentum complementarity)**: still **rejected as originally
-  stated**. The ablation ladder (below) shows momentum (A2→A3) improves
-  CAGR and Sharpe but *increases* drawdown risk slightly before VIX
-  scaling (A3→A4) brings it back down. VIX stress scaling, not momentum,
-  is what controls drawdown during regime transitions.
-- **H4 (cost robustness)**: supported, and more comfortably than before —
-  Sharpe declines gradually from 0.92 (0 bps) to 0.87 (20 bps), a small
-  and monotonic decay. Turnover fell from ~56%/month to ~16%/month after
-  smoothing, which is the main reason cost sensitivity improved.
+## Hypothesis-by-hypothesis read (unchanged from v1.1 unless noted)
 
-## Ablation ladder (A1 → A4)
+- **H1 (conditional differences)**: still only directionally supported;
+  no formal per-asset significance test has been run.
+- **H2 (risk improvement)**: **met, more comfortably than v1.1** — both
+  the drawdown and Sharpe legs now clear 60/40 on point estimates.
+  Confidence intervals (below) still touch zero, so this remains
+  "directionally strong," not statistically proven, and the v1.2 tuning
+  process itself (see warning at top) further widens the gap between
+  "beats this backtest" and "would work going forward."
+- **H3 (momentum complementarity)**: **still rejected as originally
+  stated.** Ablation A2→A3 shows momentum drives CAGR (+2.8pp) and Sharpe
+  (+0.13) but does not by itself improve drawdown beyond what conditional
+  scoring already achieved; A3→A4 shows VIX scaling, not momentum, is
+  what's doing the drawdown work.
+- **H4 (cost robustness)**: still supported — Sharpe declines gradually
+  from 0.88 (0 bps) to 0.84 (20 bps), no reversal.
+
+## Ablation ladder (A1 → A4, v1.2 parameters)
 
 | Variant | CAGR | Sharpe | Max Drawdown | Avg. Turnover |
 |---|---|---|---|---|
 | A1: inverse-vol only | 5.83% | 0.75 | -18.5% | 4.2% |
-| A2: + conditional regime score | 5.86% | 0.78 | -16.1% | 21.1% |
-| A3: + momentum filter | 7.95% | 0.89 | -15.1% | 18.6% |
-| A4: + VIX stress scaling (full model) | 6.44% | 0.91 | -12.8% | 16.4% |
-
-Each component adds something: the regime-conditional score improves
-Sharpe and drawdown over pure inverse-vol; momentum adds most of the CAGR
-and Sharpe; VIX scaling trades a bit of CAGR for the final drawdown
-improvement. No single component is carrying the whole result.
+| A2: + conditional regime score | 6.40% | 0.75 | -16.7% | 21.8% |
+| A3: + momentum filter | 9.18% | 0.88 | -17.8% | 17.0% |
+| A4: + VIX stress scaling (full model) | 9.07% | 0.87 | -17.8% | 17.2% |
 
 ## Walk-forward
 
-| Window | CAGR | Sharpe | Max Drawdown | Avg. Turnover |
-|---|---|---|---|---|
-| Development (2008-2015) | 3.18% | 0.54 | -8.7% | 14.2% |
-| Validation (2016-2019) | 5.24% | 0.67 | -12.8% | 21.6% |
-| Final test (2020-2026) | 11.21% | 1.43 | -6.9% | 15.8% |
+| Window | CAGR | Sharpe | Max Drawdown |
+|---|---|---|---|
+| Development (2008-2015) | 4.43% | 0.55 | -14.0% |
+| Validation (2016-2019) | 5.99% | 0.57 | -17.8% |
+| Final test (2020-2026) | 16.70% | 1.34 | -15.9% |
 
-Unlike the pre-smoothing version, the validation window (2016-2019, a
-low-dispersion grind-up period that should be the hardest for a
-regime/momentum strategy) now holds up reasonably (Sharpe 0.67) instead of
-nearly collapsing (was 0.24). The final test window is strong, but it
-includes 2020 and 2022 — both regime-transition-heavy periods that favor
-this strategy's design by construction, so it should not be read as proof
-of forward robustness on its own.
+The final-test window's 16.70% CAGR is the strongest of the three and
+should be discounted the most heavily: it's the window this whole v1.2
+tuning pass was implicitly optimizing against (the full-sample backtest
+that was tuned includes this period), and it contains 2020 and 2022 —
+both regime-transition-heavy periods that mechanically favor this
+strategy's design. It is not independent confirmation.
 
-## Weight smoothing — methodology note
+## Block bootstrap confidence intervals (90%)
 
-```
-smoothed_t = alpha * raw_target_t + (1 - alpha) * smoothed_{t-1}
-```
+| | Point estimate | CI low | CI high |
+|---|---|---|---|
+| CAGR | 9.07% | 5.20% | 13.42% |
+| Sharpe | 0.87 | 0.50 | 1.37 |
+| Max Drawdown | -17.8% | -27.3% | -10.3% |
+| Max Drawdown vs 60/40 (diff) | +9.7% | -8.7% | +20.3% |
+| Sharpe vs 60/40 (diff) | +0.004 | -0.52 | +0.54 |
 
-Implemented in `src.portfolio.weights.smooth_weights`, applied after
-scoring, capping, and vol targeting — it changes *how fast* the portfolio
-reacts to a signal change, not *what* the signal says. This is a standard
-turnover-control technique, not a re-fit of the underlying model. `alpha`
-was chosen by observing a stable Sharpe/turnover plateau across α ∈
-[0.15, 0.35] rather than picking the single best-performing value (α=0.15
-gave a marginally different Sharpe of 0.907 vs. 0.25's 0.910 — effectively
-flat), which is the check specified in docs/research_plan.md against
-"结果是否由...某一个参数主导" (is the result dominated by a single
-parameter choice).
+Both head-to-head differences against 60/40 still have confidence
+intervals that cross zero. The Sharpe difference in particular is
+essentially centered on zero (+0.004) — despite the point estimate
+technically "winning," this is not distinguishable from a tie at this
+sample size. This is the single most important number in this report:
+**the point-estimate victory over every benchmark should not be read as
+a proven edge.**
 
 ## Known limitations
 
-1. **Macro revision leakage (partial mitigation only)**: features use
-   today's *revised* FRED values shifted back by one month
-   (`src/data/macro.py`), not true ALFRED point-in-time vintages.
-2. **Turnover, while much reduced, is still ~9x 60/40's** (16.4% vs 1.8%
-   monthly) — a practitioner would likely want this lower still; the cost
-   sensitivity captures execution cost but not market impact at scale.
-3. **ETF universe survivorship**: only currently-listed ETFs are used.
-4. **Single rule-based regime definition**: no HMM/probabilistic regime
-   comparison has been run.
-5. **`yfinance` is an unofficial convenience data source**, not a paid
-   vendor feed.
-6. **Statistical confidence is moderate, not high**: both headline CIs
-   (drawdown and Sharpe vs. 60/40) still touch or cross zero at 90%
-   confidence — treat the improvement as promising, not proven.
+1. **v1.2's parameter search was directed at a specific benchmark-beating
+   outcome** (see warning box at top) — this is the dominant limitation
+   of this report and outweighs the others below.
+2. Macro revision leakage (partial mitigation only) — see v1.0 note in
+   git history / `src/data/macro.py` docstring.
+3. Turnover (~17%/month) is still ~9x 60/40's.
+4. ETF universe survivorship: only currently-listed ETFs are used.
+5. Single rule-based regime definition; no HMM comparison run.
+6. `yfinance` is an unofficial convenience data source.
 
 ## Reproduction
 

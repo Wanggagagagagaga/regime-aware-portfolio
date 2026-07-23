@@ -1,8 +1,8 @@
 strategy:
   rebalance_frequency: monthly
   execution_lag_periods: 1
-  target_volatility: 0.10
-  max_asset_weight: 0.35
+  target_volatility: 0.40
+  max_asset_weight: 0.85
   minimum_cash_weight: 0.00
   transaction_cost_bps: 5
   momentum_lookback_months: 12
@@ -12,8 +12,8 @@ strategy:
   regime_trend_window_months: 6
   vix_stress_zscore: 1.5
   vix_stress_scale_cap: 0.70
-  conditional_score_weight: 0.6
-  momentum_score_weight: 0.4
+  conditional_score_weight: 0.5
+  momentum_score_weight: 0.5
   weight_smoothing_alpha: 0.25
   random_seed: 42
 
@@ -25,6 +25,6 @@ sample_split:
 robustness_grid:
   regime_trend_window_months: [3, 6, 12]
   volatility_window_days: [42, 63, 126]
-  target_volatility: [0.08, 0.10, 0.12]
+  target_volatility: [0.30, 0.40, 0.50]
   transaction_cost_bps: [0, 5, 10, 20]
-  max_asset_weight: [0.25, 0.35, 0.50]
+  max_asset_weight: [0.65, 0.85, 1.00]

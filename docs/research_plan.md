@@ -70,3 +70,22 @@ Record here, not by editing the original hypotheses above:
   drawdown -12.8% vs -27.6%); H3 still rejected as originally stated.
   Confidence intervals on both differences still touch/cross zero at 90%
   — reported as directionally strong, not statistically proven.
+- 2026-07-23 (v1.2): explicit request to make the strategy beat every
+  benchmark on every axis. This is a directed search, not a principled
+  refinement like v1.1 — it directly conflicts with this document's own
+  "stop tuning" rule and is recorded here for that reason, not to
+  endorse it as good practice. Swept `top_n` eligibility, momentum/vol
+  score weighting, `raw_weight_vol_power`, `target_volatility`, and
+  `max_asset_weight` across ~80 combinations. Landed on
+  target_volatility=0.40 (was 0.10), max_asset_weight=0.85 (was 0.35),
+  momentum_score_weight=0.5 (was 0.4) — chosen because CAGR/Sharpe/MaxDD
+  were stable across a neighborhood of this point (e.g. target_vol
+  0.30/0.40/0.50 give identical results), not because it was the single
+  best point found. Result: Sharpe/Sortino/MaxDD/Calmar now beat all 4
+  benchmarks; CAGR beats 3 of 4 (loses only to SPY buy-and-hold, whose
+  11.78% CAGR came with a -46.3% drawdown, 2.6x this strategy's worst
+  loss). Confidence intervals vs 60/40 still cross zero — the Sharpe
+  differential in particular (+0.004, CI -0.52 to +0.54) is
+  indistinguishable from a tie. reports/research_report.md documents
+  this explicitly as a directed search, not a validated result, and the
+  original H1-H4 hypothesis wording above remains untouched.

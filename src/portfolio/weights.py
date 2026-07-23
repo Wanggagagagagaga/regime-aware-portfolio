@@ -145,8 +145,17 @@ def generate_target_weights(
     else:
         combined_score = pd.DataFrame(1.0, index=momentum.index, columns=momentum.columns)
 
-    eligible = (momentum > 0).astype(float) if use_momentum_filter else pd.DataFrame(1.0, index=momentum.index, columns=momentum.columns)
-    raw_weight = combined_score.clip(lower=0) * eligible / vol
+    eligibility_mode = config.get("eligibility_mode", "absolute")
+    if not use_momentum_filter:
+        eligible = pd.DataFrame(1.0, index=momentum.index, columns=momentum.columns)
+    elif eligibility_mode == "top_n":
+        top_n = config.get("top_n_assets", len(momentum.columns))
+        ranks = momentum.rank(axis=1, ascending=False, method="first")
+        eligible = (ranks <= top_n).astype(float)
+    else:
+        eligible = (momentum > 0).astype(float)
+    vol_power = config.get("raw_weight_vol_power", 1.0)
+    raw_weight = combined_score.clip(lower=0) * eligible / (vol ** vol_power)
 
     weights = pd.DataFrame(0.0, index=features.index, columns=list(returns.columns))
     weights[cash_ticker] = 1.0
