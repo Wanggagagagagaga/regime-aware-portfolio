@@ -85,7 +85,10 @@ export default function Home() {
           <a href="#robustness">Robustness</a>
           <a href="#method">Method</a>
         </div>
-        <a className="github-link" href="https://github.com/Wanggagagagagaga/regime-aware-portfolio" target="_blank" rel="noreferrer">View source ↗</a>
+        <div className="top-actions">
+          <a className="github-link" href="https://github.com/Wanggagagagagaga/regime-aware-portfolio" target="_blank" rel="noreferrer">View source ↗</a>
+          <div className="lang-switch"><b>EN</b><span>/</span><a href={`${BASE}zh/`}>中文</a></div>
+        </div>
       </nav>
 
       <section className="hero" id="top">

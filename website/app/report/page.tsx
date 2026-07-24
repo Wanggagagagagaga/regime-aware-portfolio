@@ -39,7 +39,10 @@ export default function ReportPage() {
     <header className="report-topbar">
       <a className="brand" href={BASE}>RA<span>·</span>01</a>
       <span>Research report · July 2026</span>
-      <a href={BASE}>← Executive view</a>
+      <div className="report-actions">
+        <div className="lang-switch"><b>EN</b><span>/</span><a href={`${BASE}zh/report/`}>中文</a></div>
+        <a href={BASE}>← Executive view</a>
+      </div>
     </header>
 
     <section className="report-cover">
