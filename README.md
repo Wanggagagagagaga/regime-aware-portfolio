@@ -1,25 +1,32 @@
 # Regime-Aware Multi-Asset Portfolio Research System
 
+> 最新运行结果的中文版本见
+> [中文研究摘要](reports/研究报告_中文.md)。
+>
+> macOS 用户也可以直接双击 `打开仪表盘.command`，不需要记命令。
+
 A monthly-rebalanced, regime-aware multi-asset allocation research pipeline:
-classify growth/inflation macro regimes from point-in-time-available data,
+classify growth/inflation macro regimes from release-lagged macro data,
 combine with trend and risk signals across 11 ETFs, and compare
-out-of-sample against four static benchmarks (buy-and-hold SPY, 60/40,
+historically against four static benchmarks (buy-and-hold SPY, 60/40,
 equal weight, simplified risk parity).
 
 Status: MVP complete — data pipeline, regime/signal features, backtest
 engine, 4 benchmarks, ablation ladder, cost sensitivity, walk-forward, and
-bootstrap confidence intervals all run end to end. See
+bootstrap confidence intervals, plus a direct regime-transition event study
+and an append-only prospective paper-signal ledger all run end to end. See
 [docs/research_plan.md](docs/research_plan.md) for the pre-registered
 hypotheses and [reports/research_report.md](reports/research_report.md)
 for the full write-up, including where the strategy did **not** clear its
 own pre-registered success bar.
 
-**Headline OOS result (2008-2026, net of 5bps costs)**: max drawdown
--18.0% vs. 60/40's -27.6% (~35% relative improvement), but Sharpe 0.76 vs.
-60/40's 0.87 — the strategy reads as a drawdown-control sleeve, not a
-Sharpe improvement, and the drawdown improvement's 90% bootstrap CI
-crosses zero. See the research report for the full hypothesis-by-hypothesis
-breakdown, including a rejected sub-hypothesis (H3).
+**Headline historical result (2008-01 to 2026-06, net of 5bps costs)**:
+CAGR 7.47%, BIL-excess Sharpe 0.77, and max drawdown -14.8%, versus 60/40's
+8.22%, 0.74, and -27.6%. The locked point-estimate success criterion is met,
+but paired 90% bootstrap intervals for the drawdown and Sharpe differences
+cross zero, so the improvement is directionally encouraging rather than
+statistically established. This is a historical backtest, not an untouched
+out-of-sample track record.
 
 ## Quickstart
 
@@ -48,14 +55,16 @@ regime-aware-portfolio/
 │   └── reporting/      charts.py
 ├── tests/              point-in-time / no-lookahead correctness tests
 ├── app/                streamlit_app.py
-├── reports/            research_report.pdf
+├── reports/            research_report.md — generated from latest run
 └── docs/               research_plan.md
 ```
 
 ## Point-in-time discipline
 
-This project's core claim is not a Sharpe number — it is that every signal
-only uses information that was actually available at decision time. See
+This project's core claim is not a Sharpe number — it is that prices,
+execution, and macro release lags are aligned without using later dates. The
+default FRED dataset still contains revised historical values; this documented
+limitation is addressed by the optional ALFRED initial-release mode. See
 `docs/research_plan.md` and the leakage guards documented in
 `src/features/regime.py` (macro release lag) and `src/backtest/engine.py`
 (execution lag) for the specifics.

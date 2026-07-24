@@ -106,3 +106,31 @@ Record here, not by editing the original hypotheses above:
   rolled back, not deleted — the point of pre-registration is that
   deviations are visible, not that they never happened. Current
   delivered state = faithful, untuned handbook implementation.
+- 2026-07-23 (v1.4 — methodological correctness pass): separated the
+  data warm-up start (`2003-01-01`) from the historical evaluation start
+  (`2008-01-01`) so the first evaluated allocation has sufficient signal
+  history; excluded an incomplete current calendar month from monthly
+  features and backtests; replaced the previous CAGR-based Sharpe
+  approximation with the standard annualized mean monthly excess return
+  over BIL; and relabeled the full sample as a historical backtest rather
+  than out-of-sample evidence. These are correctness and reporting
+  changes, not strategy-parameter changes. Under the corrected convention,
+  the strategy has a 7.47% CAGR, 0.77 Sharpe, and -14.76% maximum drawdown
+  through June 2026. The point-estimate objective is met, but stationary-
+  bootstrap confidence intervals overlap zero, so the evidence is not
+  statistically conclusive.
+- 2026-07-24 (v1.5 — direct H3 event study): added a pre-specified
+  regime-transition event study comparing A3 (+ momentum) with A2
+  (conditional score without momentum) over strictly forward 1-, 3-, and
+  6-month windows. This closes the evidence gap where H3 had previously
+  been discussed using full-sample drawdown, which did not directly test
+  transition-period losses. Momentum has small positive point estimates
+  at all three horizons, but every 90% event-bootstrap interval crosses
+  zero; H3 therefore remains inconclusive.
+- 2026-07-24 (v1.6 — prospective paper ledger): added an append-only
+  monthly signal recorder to separate future evidence from historical
+  backtests. Each snapshot preserves its UTC recording time, signal month,
+  market-data cutoff, regime, configuration hash, and full target weights.
+  An identical rerun is idempotent; a changed result is appended as a
+  visible revision, while the first snapshot for each month remains the
+  canonical paper signal.

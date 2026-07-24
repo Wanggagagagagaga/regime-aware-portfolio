@@ -2,7 +2,14 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.evaluation.metrics import cagr, annualized_vol, max_drawdown, calmar_ratio, hit_rate
+from src.evaluation.metrics import (
+    cagr,
+    annualized_vol,
+    max_drawdown,
+    calmar_ratio,
+    hit_rate,
+    sharpe_ratio,
+)
 
 
 def test_cagr_on_hand_constructed_series():
@@ -44,3 +51,11 @@ def test_hit_rate_known_series():
     returns = pd.Series([0.01, -0.01, 0.02, -0.03, 0.0])
     # positive months: 2 of 5
     assert hit_rate(returns) == pytest.approx(2 / 5)
+
+
+def test_sharpe_uses_monthly_excess_returns():
+    returns = pd.Series([0.02, 0.00, 0.03, -0.01])
+    risk_free = pd.Series([0.005, 0.005, 0.005, 0.005])
+    excess = returns - risk_free
+    expected = excess.mean() / excess.std() * np.sqrt(12)
+    assert sharpe_ratio(returns, risk_free_returns=risk_free) == pytest.approx(expected)

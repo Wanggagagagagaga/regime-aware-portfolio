@@ -27,13 +27,31 @@ def annualized_vol(monthly_returns: pd.Series) -> float:
     return monthly_returns.dropna().std() * np.sqrt(PERIODS_PER_YEAR)
 
 
-def sharpe_ratio(monthly_returns: pd.Series, rf_annual: float = 0.0) -> float:
-    r = monthly_returns.dropna()
-    if r.empty:
+def sharpe_ratio(
+    monthly_returns: pd.Series,
+    rf_annual: float = 0.0,
+    risk_free_returns: pd.Series | None = None,
+) -> float:
+    """Annualized arithmetic Sharpe ratio from monthly excess returns.
+
+    If a monthly risk-free series is supplied (BIL in this project), align it
+    by date and subtract it observation by observation. Otherwise convert the
+    fixed annual rate to an effective monthly rate.
+    """
+    if risk_free_returns is not None:
+        aligned = pd.concat(
+            [monthly_returns.rename("portfolio"), risk_free_returns.rename("rf")],
+            axis=1,
+        ).dropna()
+        excess = aligned["portfolio"] - aligned["rf"]
+    else:
+        r = monthly_returns.dropna()
+        rf_monthly = (1 + rf_annual) ** (1 / PERIODS_PER_YEAR) - 1
+        excess = r - rf_monthly
+    if excess.empty:
         return np.nan
-    excess_annual = cagr(r) - rf_annual
-    vol = annualized_vol(r)
-    return np.nan if vol == 0 else excess_annual / vol
+    vol = excess.std()
+    return np.nan if vol == 0 else excess.mean() / vol * np.sqrt(PERIODS_PER_YEAR)
 
 
 def sortino_ratio(monthly_returns: pd.Series, target_annual: float = 0.0) -> float:
@@ -72,11 +90,18 @@ def turnover_summary(turnover: pd.Series) -> dict:
     return {"avg_monthly_turnover": t.mean(), "total_turnover": t.sum()}
 
 
-def performance_summary(returns: pd.Series, weights: pd.DataFrame | None = None, benchmark_returns: pd.Series | None = None, turnover: pd.Series | None = None, rf_annual: float = 0.0) -> dict:
+def performance_summary(
+    returns: pd.Series,
+    weights: pd.DataFrame | None = None,
+    benchmark_returns: pd.Series | None = None,
+    turnover: pd.Series | None = None,
+    rf_annual: float = 0.0,
+    risk_free_returns: pd.Series | None = None,
+) -> dict:
     summary = {
         "CAGR": cagr(returns),
         "Annualized Vol": annualized_vol(returns),
-        "Sharpe": sharpe_ratio(returns, rf_annual),
+        "Sharpe": sharpe_ratio(returns, rf_annual, risk_free_returns),
         "Sortino": sortino_ratio(returns),
         "Max Drawdown": max_drawdown(returns),
         "Calmar": calmar_ratio(returns),

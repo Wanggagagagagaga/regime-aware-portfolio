@@ -8,6 +8,8 @@ python3 -m src.data.macro --config config/assets.yaml
 python3 -m src.pipeline.build_features --config config/strategy.yaml
 python3 -m src.pipeline.run_backtest --config config/strategy.yaml
 python3 -m src.pipeline.run_robustness --config config/strategy.yaml
+python3 -m src.pipeline.record_paper_signal --config config/strategy.yaml
+python3 -m src.reporting.build_report
 python3 -m pytest -q
 
 echo ""

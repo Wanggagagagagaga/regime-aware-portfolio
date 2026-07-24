@@ -45,6 +45,18 @@ def regime_timeline_chart(regime: pd.Series) -> go.Figure:
     r = regime.dropna()
     if r.empty:
         return fig
+    # Anchor the x-axis to actual dates. Vrect shapes alone do not contribute
+    # data bounds, and the legend-only traces below use x=None.
+    fig.add_trace(
+        go.Scatter(
+            x=[r.index[0], r.index[-1]],
+            y=[0, 0],
+            mode="lines",
+            line=dict(color="rgba(0,0,0,0)"),
+            hoverinfo="skip",
+            showlegend=False,
+        )
+    )
     start = r.index[0]
     current = r.iloc[0]
     for i in range(1, len(r)):
@@ -81,9 +93,18 @@ def weights_stacked_chart(weights: pd.DataFrame) -> go.Figure:
     return fig
 
 
+def regime_asset_forward_return_table(
+    monthly_asset_returns: pd.DataFrame,
+    regime: pd.Series,
+) -> pd.DataFrame:
+    """Mean next-month asset return conditional on the regime known at t."""
+    forward_returns = monthly_asset_returns.shift(-1)
+    aligned = forward_returns.join(regime.rename("regime")).dropna(subset=["regime"])
+    return aligned.groupby("regime").mean(numeric_only=True)
+
+
 def regime_asset_heatmap(monthly_returns: pd.DataFrame, regime: pd.Series) -> go.Figure:
-    aligned = monthly_returns.join(regime.rename("regime")).dropna(subset=["regime"])
-    table = aligned.groupby("regime").mean(numeric_only=True)
+    table = regime_asset_forward_return_table(monthly_returns, regime)
     fig = px.imshow(table, text_auto=".2%", aspect="auto", color_continuous_scale="RdYlGn",
                      title="Mean Forward 1-Month Return by Regime x Asset")
     fig.update_layout(xaxis_title="Asset", yaxis_title="Regime")

@@ -54,15 +54,16 @@ def check_data_quality(prices: pd.DataFrame) -> pd.DataFrame:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="config/assets.yaml")
-    parser.add_argument("--start", default="2007-01-01")
+    parser.add_argument("--start", default=None)
     parser.add_argument("--end", default=None)
     args = parser.parse_args()
 
     with open(args.config) as f:
         cfg = yaml.safe_load(f)
     tickers = sorted(cfg["tickers"].keys())
+    start = args.start or cfg.get("data_start", "2003-01-01")
 
-    prices = download_market_data(tickers, args.start, args.end)
+    prices = download_market_data(tickers, start, args.end)
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     out_path = RAW_DIR / "prices_daily.parquet"
     prices.to_parquet(out_path)
@@ -76,7 +77,7 @@ def main() -> None:
         f"downloaded_at_utc={datetime.now(timezone.utc).isoformat()}\n"
         f"source=yfinance (unofficial convenience source)\n"
         f"tickers={','.join(tickers)}\n"
-        f"start={args.start} end={args.end}\n"
+        f"start={start} end={args.end}\n"
     )
 
     print(report)

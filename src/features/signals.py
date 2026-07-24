@@ -12,6 +12,26 @@ import numpy as np
 import pandas as pd
 
 
+def exclude_incomplete_current_month(
+    prices: pd.DataFrame,
+    as_of: pd.Timestamp | str | None = None,
+) -> pd.DataFrame:
+    """Exclude observations from the still-open calendar month.
+
+    ``resample("ME")`` labels a partial month with its future month-end date.
+    That is appropriate for completed historical months but misleading during
+    a live mid-month run. If the latest observation belongs to the calendar
+    month containing ``as_of``, remove that month before forming signals.
+    """
+    if prices.empty:
+        return prices
+    as_of_ts = pd.Timestamp(as_of) if as_of is not None else pd.Timestamp.now()
+    latest_period = prices.index.max().to_period("M")
+    if latest_period == as_of_ts.to_period("M"):
+        return prices[prices.index.to_period("M") < latest_period]
+    return prices
+
+
 def momentum_12_1(prices: pd.DataFrame, lookback_months: int = 12, skip_recent_months: int = 1) -> pd.DataFrame:
     """P(t-skip) / P(t-lookback) - 1 on month-end prices. Skips the most
     recent `skip_recent_months` to avoid the short-term reversal window."""

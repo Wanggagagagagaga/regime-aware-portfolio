@@ -55,6 +55,7 @@ def _download_series_vintage(series_id: str, start: str, end: str | None, api_ke
         "observation_start": start,
         "realtime_start": start,
         "realtime_end": end or datetime.now().strftime("%Y-%m-%d"),
+        "output_type": 4,
     }
     resp = requests.get(FRED_API_URL, params=params, timeout=30)
     resp.raise_for_status()
@@ -107,7 +108,7 @@ def download_macro_data(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="config/assets.yaml")
-    parser.add_argument("--start", default="2003-01-01")
+    parser.add_argument("--start", default=None)
     parser.add_argument("--end", default=None)
     parser.add_argument("--vintage", action="store_true")
     args = parser.parse_args()
@@ -115,8 +116,9 @@ def main() -> None:
     with open(args.config) as f:
         cfg = yaml.safe_load(f)
     series_ids = list(cfg["macro_series"].keys())
+    start = args.start or cfg.get("data_start", "2003-01-01")
 
-    df = download_macro_data(series_ids, args.start, args.end, vintage=args.vintage)
+    df = download_macro_data(series_ids, start, args.end, vintage=args.vintage)
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     out_path = RAW_DIR / "macro_raw.parquet"
     df.to_parquet(out_path)
@@ -126,7 +128,7 @@ def main() -> None:
         f"downloaded_at_utc={datetime.now(timezone.utc).isoformat()}\n"
         f"source={'FRED ALFRED vintage API' if args.vintage else 'FRED fredgraph.csv (current revised values, NOT vintage)'}\n"
         f"series={','.join(series_ids)}\n"
-        f"start={args.start} end={args.end}\n"
+        f"start={start} end={args.end}\n"
     )
 
     print(df.groupby("series_id")["observation_date"].agg(["min", "max", "count"]))
