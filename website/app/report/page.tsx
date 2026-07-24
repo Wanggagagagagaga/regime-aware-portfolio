@@ -1,10 +1,6 @@
-import type { Metadata } from "next";
-import snapshot from "../../public/research-data.json";
+import snapshot from "../../src/research-data.json";
 
-export const metadata: Metadata = {
-  title: "Full Research Report · Regime-Aware Portfolio",
-  description: "Complete methodology, hypothesis readout, robustness evidence, limitations, and reproduction notes.",
-};
+const BASE = import.meta.env.BASE_URL;
 
 const performance = [
   ["Regime-Aware Strategy","7.47%","0.77","−14.76%"],
@@ -41,9 +37,9 @@ function DataTable({head, rows, firstHighlight=false}:{head:string[],rows:string
 export default function ReportPage() {
   return <main className="report-page">
     <header className="report-topbar">
-      <a className="brand" href="/">RA<span>·</span>01</a>
+      <a className="brand" href={BASE}>RA<span>·</span>01</a>
       <span>Research report · July 2026</span>
-      <a href="/">← Executive view</a>
+      <a href={BASE}>← Executive view</a>
     </header>
 
     <section className="report-cover">
@@ -63,7 +59,7 @@ export default function ReportPage() {
       <div><small>Signal month</small><b>{run.last_completed_month}</b></div>
       <div><small>Source commit</small><b>{sourceCommit}</b></div>
       <div><small>Schema</small><b>v{snapshot.schema_version}</b></div>
-      <a href="/research-data.json" download>Download JSON ↓</a>
+      <a href={`${BASE}research-data.json`} download>Download JSON ↓</a>
     </div>
 
     <div className="report-layout">
@@ -205,7 +201,7 @@ export default function ReportPage() {
           <div className="report-end">
             <span>End of report</span>
             <h3>Evidence over certainty.</h3>
-            <div><a href="/">Return to executive view</a><a href="https://github.com/Wanggagagagagaga/regime-aware-portfolio" target="_blank" rel="noreferrer">Inspect the source ↗</a></div>
+            <div><a href={BASE}>Return to executive view</a><a href="https://github.com/Wanggagagagagaga/regime-aware-portfolio" target="_blank" rel="noreferrer">Inspect the source ↗</a></div>
           </div>
         </section>
       </article>

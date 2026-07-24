@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+const BASE = import.meta.env.BASE_URL;
 const navSeries = {
   "Regime-Aware": [0.973,0.918,0.964,1.08,1.15,1.139,1.317,1.516,1.587,1.563,1.955,1.745,2.008,2.394,2.61,2.551,2.796,3.21,3.852],
   "60/40": [0.977,0.767,0.912,1.062,1.163,1.286,1.436,1.619,1.619,1.794,2.068,2.076,2.439,2.763,3.084,2.817,3.157,3.634,4.097],
@@ -95,7 +96,7 @@ export default function Home() {
             <p className="lede">A reproducible multi-asset research system that combines macro regimes, momentum, inverse volatility, and explicit execution costs across 11 liquid ETFs.</p>
             <div className="hero-actions">
               <a className="primary" href="#evidence">Explore the evidence ↓</a>
-              <a className="secondary" href="/report">Read the full report</a>
+              <a className="secondary" href={`${BASE}report/`}>Read the full report</a>
             </div>
           </div>
           <aside className="thesis-card">

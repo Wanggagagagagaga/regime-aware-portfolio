@@ -8,6 +8,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: monthly-research
@@ -17,6 +19,9 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
 
@@ -35,12 +40,36 @@ jobs:
         run: python -m src.reporting.export_website_data
 
       - name: Verify generated snapshot
-        run: python -m json.tool website/public/research-data.json > /dev/null
+        run: |
+          python -m json.tool website/public/research-data.json > /dev/null
+          cp website/public/research-data.json website/src/research-data.json
 
       - name: Commit the verified monthly snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/research_report.md reports/研究报告_中文.md data/paper/signal_ledger.csv website/public/research-data.json
+          git add reports/research_report.md reports/研究报告_中文.md data/paper/signal_ledger.csv website/public/research-data.json website/src/research-data.json
           git diff --cached --quiet || git commit -m "data: monthly research refresh"
           git push
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - name: Build static research site
+        working-directory: website
+        run: |
+          npm ci
+          npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: website/dist
+
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,7 +1,7 @@
 # Regime-Aware Multi-Asset Portfolio Research System
 
 > **Interactive research site:**  
-> https://regime-aware-portfolio.wanggaga3.chatgpt.site
+> https://wanggagagagagaga.github.io/regime-aware-portfolio/
 >
 > 最新运行结果的中文版本见
 > [中文研究摘要](reports/研究报告_中文.md)。
@@ -68,7 +68,8 @@ regime-aware-portfolio/
 The public repository includes a scheduled GitHub Actions workflow that runs
 on the second day of every month (Asia/Singapore), after the prior calendar
 month is complete. It reruns the full pipeline, executes the test suite, exports
-`website/public/research-data.json`, and commits only verified artifacts.
+`website/public/research-data.json`, commits only verified artifacts, builds the
+static React site, and deploys it to GitHub Pages.
 
 The same workflow can be started manually from the **Actions** tab. If a data
 download, pipeline stage, or test fails, the workflow stops before committing,
