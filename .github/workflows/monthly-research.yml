@@ -1,0 +1,46 @@
+name: Monthly research refresh
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 2 * *"
+      timezone: "Asia/Singapore"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monthly-research
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install research environment
+        run: pip install -e .
+
+      - name: Run complete research pipeline
+        run: ./reproduce.sh
+
+      - name: Export website data
+        run: python -m src.reporting.export_website_data
+
+      - name: Verify generated snapshot
+        run: python -m json.tool website/public/research-data.json > /dev/null
+
+      - name: Commit the verified monthly snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/research_report.md reports/研究报告_中文.md data/paper/signal_ledger.csv website/public/research-data.json
+          git diff --cached --quiet || git commit -m "data: monthly research refresh"
+          git push

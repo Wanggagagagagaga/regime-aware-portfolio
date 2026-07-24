@@ -1,0 +1,2136 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-07-24T08:32:30.787022+00:00",
+  "source_commit": "f2a3e1720aaef819f63f4754f31845461c830bc2",
+  "metadata": {
+    "data_start": "2003-01-02",
+    "evaluation_start": "2008-01-01",
+    "last_market_observation": "2026-07-23",
+    "last_completed_month": "2026-06-30",
+    "sharpe_definition": "monthly excess return over BIL, arithmetic annualization"
+  },
+  "performance": [
+    {
+      "portfolio": "Regime-Aware Strategy",
+      "CAGR": 0.0746806422883585,
+      "Annualized Vol": 0.0810552532721989,
+      "Sharpe": 0.7744670739223638,
+      "Sortino": 0.945310673328595,
+      "Max Drawdown": -0.1476462429923903,
+      "Calmar": 0.5058079418397906,
+      "Hit Rate": 0.6036036036036037,
+      "avg_monthly_turnover": 0.5513951732933148,
+      "total_turnover": 122.40972847111588,
+      "Excess CAGR vs Benchmark": -0.0075248769221281,
+      "Max Drawdown vs Benchmark": 0.1279939649680512
+    },
+    {
+      "portfolio": "Buy & Hold SPY",
+      "CAGR": 0.1123633628286506,
+      "Annualized Vol": 0.1572429907562681,
+      "Sharpe": 0.6779067834629564,
+      "Sortino": 0.6294375675640558,
+      "Max Drawdown": -0.4632243382575632,
+      "Calmar": 0.2425679169866374,
+      "Hit Rate": 0.6621621621621622,
+      "avg_monthly_turnover": 0.0,
+      "total_turnover": 0.0,
+      "Excess CAGR vs Benchmark": 0.0301578436181639,
+      "Max Drawdown vs Benchmark": -0.1875841302971216
+    },
+    {
+      "portfolio": "60/40",
+      "CAGR": 0.0822055192104866,
+      "Annualized Vol": 0.0966282102045283,
+      "Sharpe": 0.7359077564010197,
+      "Sortino": 0.7618617783837432,
+      "Max Drawdown": -0.2756402079604416,
+      "Calmar": 0.2982348613751023,
+      "Hit Rate": 0.6666666666666666,
+      "avg_monthly_turnover": 0.0183699507124232,
+      "total_turnover": 4.07812905815797,
+      "Excess CAGR vs Benchmark": null,
+      "Max Drawdown vs Benchmark": null
+    },
+    {
+      "portfolio": "Equal Weight",
+      "CAGR": 0.0700189397094261,
+      "Annualized Vol": 0.1060041628430114,
+      "Sharpe": 0.5738341506104045,
+      "Sortino": 0.6285947217655138,
+      "Max Drawdown": -0.3116518876309659,
+      "Calmar": 0.2246703533281248,
+      "Hit Rate": 0.6081081081081081,
+      "avg_monthly_turnover": 0.0275343150799954,
+      "total_turnover": 6.112617947758995,
+      "Excess CAGR vs Benchmark": -0.0121865795010605,
+      "Max Drawdown vs Benchmark": -0.0360116796705243
+    },
+    {
+      "portfolio": "Risk Parity (simplified)",
+      "CAGR": 0.0587597989102579,
+      "Annualized Vol": 0.0789636723494537,
+      "Sharpe": 0.6034860766507887,
+      "Sortino": 0.7105343531238877,
+      "Max Drawdown": -0.1865196606663037,
+      "Calmar": 0.3150327354250509,
+      "Hit Rate": 0.6081081081081081,
+      "avg_monthly_turnover": 0.0767180876118729,
+      "total_turnover": 17.031415449835798,
+      "Excess CAGR vs Benchmark": -0.0234457203002287,
+      "Max Drawdown vs Benchmark": 0.0891205472941378
+    }
+  ],
+  "nav": [
+    {
+      "date": "2008-01-31",
+      "Regime-Aware Strategy": 0.9732518042874281,
+      "Buy & Hold SPY": 0.9395386966465983,
+      "60/40": 0.9771439602602137,
+      "Equal Weight": 0.981529201020866,
+      "Risk Parity (simplified)": 1.000521252704709
+    },
+    {
+      "date": "2008-02-29",
+      "Regime-Aware Strategy": 1.0107372196436106,
+      "Buy & Hold SPY": 0.9152586589616718,
+      "60/40": 0.9668142202167165,
+      "Equal Weight": 0.9905332822959292,
+      "Risk Parity (simplified)": 1.011804664675561
+    },
+    {
+      "date": "2008-03-31",
+      "Regime-Aware Strategy": 1.00345047792813,
+      "Buy & Hold SPY": 0.9070740555691493,
+      "60/40": 0.9667896879593019,
+      "Equal Weight": 0.9839809303544698,
+      "Risk Parity (simplified)": 1.009044621613815
+    },
+    {
+      "date": "2008-04-30",
+      "Regime-Aware Strategy": 1.0011236631695188,
+      "Buy & Hold SPY": 0.9503079116367595,
+      "60/40": 0.9850839734740372,
+      "Equal Weight": 1.0109880353549743,
+      "Risk Parity (simplified)": 1.0208691144127537
+    },
+    {
+      "date": "2008-05-31",
+      "Regime-Aware Strategy": 1.0113488464083789,
+      "Buy & Hold SPY": 0.9646734583539072,
+      "60/40": 0.9869979380463823,
+      "Equal Weight": 1.0310301821131171,
+      "Risk Parity (simplified)": 1.0310172394082655
+    },
+    {
+      "date": "2008-06-30",
+      "Regime-Aware Strategy": 1.0242311080343167,
+      "Buy & Hold SPY": 0.8840497669600483,
+      "60/40": 0.9420211987032858,
+      "Equal Weight": 1.0072851265647833,
+      "Risk Parity (simplified)": 1.018949565965241
+    },
+    {
+      "date": "2008-07-31",
+      "Regime-Aware Strategy": 0.9958162081670517,
+      "Buy & Hold SPY": 0.8761057492956054,
+      "60/40": 0.939634661778365,
+      "Equal Weight": 0.9902397015480143,
+      "Risk Parity (simplified)": 1.0081509603966217
+    },
+    {
+      "date": "2008-08-31",
+      "Regime-Aware Strategy": 0.9737001277721263,
+      "Buy & Hold SPY": 0.8896450701171132,
+      "60/40": 0.9540817556669413,
+      "Equal Weight": 0.975599666864178,
+      "Risk Parity (simplified)": 1.0036599261623564
+    },
+    {
+      "date": "2008-09-30",
+      "Regime-Aware Strategy": 0.9455353666197246,
+      "Buy & Hold SPY": 0.8058635811522619,
+      "60/40": 0.8996363115921733,
+      "Equal Weight": 0.9095447968419692,
+      "Risk Parity (simplified)": 0.9554462253135817
+    },
+    {
+      "date": "2008-10-31",
+      "Regime-Aware Strategy": 0.8932227802248551,
+      "Buy & Hold SPY": 0.6727459739985728,
+      "60/40": 0.8073452741385853,
+      "Equal Weight": 0.7718184361914906,
+      "Risk Parity (simplified)": 0.8567442955199827
+    },
+    {
+      "date": "2008-11-30",
+      "Regime-Aware Strategy": 0.9454450939260017,
+      "Buy & Hold SPY": 0.6259184235627493,
+      "60/40": 0.798633499933653,
+      "Equal Weight": 0.7538079475974997,
+      "Risk Parity (simplified)": 0.8790425759630768
+    },
+    {
+      "date": "2008-12-31",
+      "Regime-Aware Strategy": 0.9571594411798285,
+      "Buy & Hold SPY": 0.6320499896703448,
+      "60/40": 0.8197706410779854,
+      "Equal Weight": 0.7967758811147463,
+      "Risk Parity (simplified)": 0.9335632207257023
+    },
+    {
+      "date": "2009-01-31",
+      "Regime-Aware Strategy": 0.9181174187079173,
+      "Buy & Hold SPY": 0.5801496994143598,
+      "60/40": 0.7666276422947643,
+      "Equal Weight": 0.7496838679415648,
+      "Risk Parity (simplified)": 0.8891769456541637
+    },
+    {
+      "date": "2009-02-28",
+      "Regime-Aware Strategy": 0.9129767132923503,
+      "Buy & Hold SPY": 0.5178132339732835,
+      "60/40": 0.7149416211467503,
+      "Equal Weight": 0.7097076796530656,
+      "Risk Parity (simplified)": 0.858905204469978
+    },
+    {
+      "date": "2009-03-31",
+      "Regime-Aware Strategy": 0.9294087898112795,
+      "Buy & Hold SPY": 0.5609524015349427,
+      "60/40": 0.7601364845251557,
+      "Equal Weight": 0.7572772780387242,
+      "Risk Parity (simplified)": 0.9054026226805878
+    },
+    {
+      "date": "2009-04-30",
+      "Regime-Aware Strategy": 0.9067358165500133,
+      "Buy & Hold SPY": 0.6166808546800663,
+      "60/40": 0.7970910719333266,
+      "Equal Weight": 0.7955316375929306,
+      "Risk Parity (simplified)": 0.920219739307004
+    },
+    {
+      "date": "2009-05-31",
+      "Regime-Aware Strategy": 0.9170233061740686,
+      "Buy & Hold SPY": 0.6527280546109088,
+      "60/40": 0.818400284449058,
+      "Equal Weight": 0.8466616718753235,
+      "Risk Parity (simplified)": 0.9571135276135694
+    },
+    {
+      "date": "2009-06-30",
+      "Regime-Aware Strategy": 0.9171904571890959,
+      "Buy & Hold SPY": 0.6523006559697346,
+      "60/40": 0.8162398936424098,
+      "Equal Weight": 0.8412149675377687,
+      "Risk Parity (simplified)": 0.9510861895967594
+    },
+    {
+      "date": "2009-07-31",
+      "Regime-Aware Strategy": 0.9250520470214245,
+      "Buy & Hold SPY": 0.7009660791705797,
+      "60/40": 0.8554920285097668,
+      "Equal Weight": 0.8848317010188249,
+      "Risk Parity (simplified)": 0.9830448276903503
+    },
+    {
+      "date": "2009-08-31",
+      "Regime-Aware Strategy": 0.931543658625494,
+      "Buy & Hold SPY": 0.7268594478249847,
+      "60/40": 0.8770523499670553,
+      "Equal Weight": 0.8946713793880463,
+      "Risk Parity (simplified)": 0.9933323953462092
+    },
+    {
+      "date": "2009-09-30",
+      "Regime-Aware Strategy": 0.9541041195348788,
+      "Buy & Hold SPY": 0.7526318642756566,
+      "60/40": 0.8996493643357397,
+      "Equal Weight": 0.9304166510882595,
+      "Risk Parity (simplified)": 1.0267598000973412
+    },
+    {
+      "date": "2009-10-31",
+      "Regime-Aware Strategy": 0.9478201289319849,
+      "Buy & Hold SPY": 0.7381622884069033,
+      "60/40": 0.8887706237258403,
+      "Equal Weight": 0.922604986133042,
+      "Risk Parity (simplified)": 1.023869403955596
+    },
+    {
+      "date": "2009-11-30",
+      "Regime-Aware Strategy": 0.9784596892379577,
+      "Buy & Hold SPY": 0.7836383389914446,
+      "60/40": 0.9287904964074993,
+      "Equal Weight": 0.9694203529945525,
+      "Risk Parity (simplified)": 1.0685144052493958
+    },
+    {
+      "date": "2009-12-31",
+      "Regime-Aware Strategy": 0.9966435267399075,
+      "Buy & Hold SPY": 0.7986063756683139,
+      "60/40": 0.9230691849107504,
+      "Equal Weight": 0.9682645530929345,
+      "Risk Parity (simplified)": 1.0521821370478648
+    },
+    {
+      "date": "2010-01-31",
+      "Regime-Aware Strategy": 0.9641207138702931,
+      "Buy & Hold SPY": 0.7695827551901022,
+      "60/40": 0.911678169696378,
+      "Equal Weight": 0.9400064135655937,
+      "Risk Parity (simplified)": 1.0398080884240484
+    },
+    {
+      "date": "2010-02-28",
+      "Regime-Aware Strategy": 0.980876803902478,
+      "Buy & Hold SPY": 0.7935897529820468,
+      "60/40": 0.9299387264389782,
+      "Equal Weight": 0.9591149047264946,
+      "Risk Parity (simplified)": 1.0505964753451995
+    },
+    {
+      "date": "2010-03-31",
+      "Regime-Aware Strategy": 1.0199286702692447,
+      "Buy & Hold SPY": 0.8419034550865125,
+      "60/40": 0.9599700085454635,
+      "Equal Weight": 0.9902789594593031,
+      "Risk Parity (simplified)": 1.0701400564607828
+    },
+    {
+      "date": "2010-04-30",
+      "Regime-Aware Strategy": 1.033936723355218,
+      "Buy & Hold SPY": 0.8549276850876407,
+      "60/40": 0.9752110973181956,
+      "Equal Weight": 1.0138101856157202,
+      "Risk Parity (simplified)": 1.0955872898970167
+    },
+    {
+      "date": "2010-05-31",
+      "Regime-Aware Strategy": 0.9851408541631305,
+      "Buy & Hold SPY": 0.786999945787625,
+      "60/40": 0.9401622948957662,
+      "Equal Weight": 0.9708928677596085,
+      "Risk Parity (simplified)": 1.0718923279018542
+    },
+    {
+      "date": "2010-06-30",
+      "Regime-Aware Strategy": 0.9551434841063987,
+      "Buy & Hold SPY": 0.7462797856706435,
+      "60/40": 0.9224131418286321,
+      "Equal Weight": 0.9595549343497013,
+      "Risk Parity (simplified)": 1.0752890441893983
+    },
+    {
+      "date": "2010-07-31",
+      "Regime-Aware Strategy": 0.9771516925630279,
+      "Buy & Hold SPY": 0.7972512860787014,
+      "60/40": 0.9635516956372877,
+      "Equal Weight": 1.0018689610073348,
+      "Risk Parity (simplified)": 1.0978364133373109
+    },
+    {
+      "date": "2010-08-31",
+      "Regime-Aware Strategy": 0.992199660880601,
+      "Buy & Hold SPY": 0.7613900932013283,
+      "60/40": 0.950468301821278,
+      "Equal Weight": 0.9941094900242649,
+      "Risk Parity (simplified)": 1.1103633183911454
+    },
+    {
+      "date": "2010-09-30",
+      "Regime-Aware Strategy": 1.0459943863957666,
+      "Buy & Hold SPY": 0.8295765134410056,
+      "60/40": 1.0015103477487899,
+      "Equal Weight": 1.0616309922034552,
+      "Risk Parity (simplified)": 1.1580007181617813
+    },
+    {
+      "date": "2010-10-31",
+      "Regime-Aware Strategy": 1.0556734107633692,
+      "Buy & Hold SPY": 0.8612676757982768,
+      "60/40": 1.0244169968412782,
+      "Equal Weight": 1.0905313777776675,
+      "Risk Parity (simplified)": 1.185824831545137
+    },
+    {
+      "date": "2010-11-30",
+      "Regime-Aware Strategy": 1.057853558456889,
+      "Buy & Hold SPY": 0.8612676757982768,
+      "60/40": 1.0207274774340982,
+      "Equal Weight": 1.0828626913848005,
+      "Risk Parity (simplified)": 1.1764732539429816
+    },
+    {
+      "date": "2010-12-31",
+      "Regime-Aware Strategy": 1.0910331487928486,
+      "Buy & Hold SPY": 0.9188454668930883,
+      "60/40": 1.047659823959153,
+      "Equal Weight": 1.1249474559789294,
+      "Risk Parity (simplified)": 1.2047588040111812
+    },
+    {
+      "date": "2011-01-31",
+      "Regime-Aware Strategy": 1.0797872226222711,
+      "Buy & Hold SPY": 0.9402548860734264,
+      "60/40": 1.0621923849901527,
+      "Equal Weight": 1.1217010878224583,
+      "Risk Parity (simplified)": 1.2039362961721092
+    },
+    {
+      "date": "2011-02-28",
+      "Regime-Aware Strategy": 1.0790505566223878,
+      "Buy & Hold SPY": 0.9729169627590283,
+      "60/40": 1.0834395107730856,
+      "Equal Weight": 1.1531108069476772,
+      "Risk Parity (simplified)": 1.233363457252301
+    },
+    {
+      "date": "2011-03-31",
+      "Regime-Aware Strategy": 1.0790505566223878,
+      "Buy & Hold SPY": 0.9730335926247721,
+      "60/40": 1.082837976114206,
+      "Equal Weight": 1.1661414690810472,
+      "Risk Parity (simplified)": 1.2448433033887034
+    },
+    {
+      "date": "2011-04-30",
+      "Regime-Aware Strategy": 1.1124539611924218,
+      "Buy & Hold SPY": 1.0012144304550463,
+      "60/40": 1.1096295995501664,
+      "Equal Weight": 1.209073938048272,
+      "Risk Parity (simplified)": 1.2865137664460062
+    },
+    {
+      "date": "2011-05-31",
+      "Regime-Aware Strategy": 1.1122853997629527,
+      "Buy & Hold SPY": 0.9899858754785701,
+      "60/40": 1.113281178246807,
+      "Equal Weight": 1.1969131280481837,
+      "Risk Parity (simplified)": 1.2823182418320946
+    },
+    {
+      "date": "2011-06-30",
+      "Regime-Aware Strategy": 1.1122853997629527,
+      "Buy & Hold SPY": 0.9732853871276372,
+      "60/40": 1.099757180650095,
+      "Equal Weight": 1.176515206918096,
+      "Risk Parity (simplified)": 1.2680525766216626
+    },
+    {
+      "date": "2011-07-31",
+      "Regime-Aware Strategy": 1.1122853997629527,
+      "Buy & Hold SPY": 0.9538151592451873,
+      "60/40": 1.100497033425544,
+      "Equal Weight": 1.1968757388906228,
+      "Risk Parity (simplified)": 1.2986974443693378
+    },
+    {
+      "date": "2011-08-31",
+      "Regime-Aware Strategy": 1.1122853997629527,
+      "Buy & Hold SPY": 0.9013786060386719,
+      "60/40": 1.0846582079177618,
+      "Equal Weight": 1.1841384355939415,
+      "Risk Parity (simplified)": 1.304699122177847
+    },
+    {
+      "date": "2011-09-30",
+      "Regime-Aware Strategy": 1.1120427417927958,
+      "Buy & Hold SPY": 0.8388041189683233,
+      "60/40": 1.0491582991918567,
+      "Equal Weight": 1.1112325943769306,
+      "Risk Parity (simplified)": 1.2532895372293962
+    },
+    {
+      "date": "2011-10-31",
+      "Regime-Aware Strategy": 1.114667244235974,
+      "Buy & Hold SPY": 0.9303571716378433,
+      "60/40": 1.1124428904965298,
+      "Equal Weight": 1.1920764781236488,
+      "Risk Parity (simplified)": 1.3127339969979124
+    },
+    {
+      "date": "2011-11-30",
+      "Regime-Aware Strategy": 1.1251906419803257,
+      "Buy & Hold SPY": 0.9265762247967397,
+      "60/40": 1.1122798014369402,
+      "Equal Weight": 1.1883035075023638,
+      "Risk Parity (simplified)": 1.313561151496429
+    },
+    {
+      "date": "2011-12-31",
+      "Regime-Aware Strategy": 1.111066624505357,
+      "Buy & Hold SPY": 0.9362576758129287,
+      "60/40": 1.1280935195315662,
+      "Equal Weight": 1.1723084055572,
+      "Risk Parity (simplified)": 1.30585775351308
+    },
+    {
+      "date": "2012-01-31",
+      "Regime-Aware Strategy": 1.150400581532839,
+      "Buy & Hold SPY": 0.9796762202546219,
+      "60/40": 1.1633695576124603,
+      "Equal Weight": 1.2360253058883248,
+      "Risk Parity (simplified)": 1.3574839993380683
+    },
+    {
+      "date": "2012-02-29",
+      "Regime-Aware Strategy": 1.1412088760663184,
+      "Buy & Hold SPY": 1.0221995279127791,
+      "60/40": 1.1885391029936212,
+      "Equal Weight": 1.262628605894671,
+      "Risk Parity (simplified)": 1.3714376685826357
+    },
+    {
+      "date": "2012-03-31",
+      "Regime-Aware Strategy": 1.1345745426947884,
+      "Buy & Hold SPY": 1.0550774284579798,
+      "60/40": 1.20389631218067,
+      "Equal Weight": 1.260438519230655,
+      "Risk Parity (simplified)": 1.3660140697677667
+    },
+    {
+      "date": "2012-04-30",
+      "Regime-Aware Strategy": 1.14696989005582,
+      "Buy & Hold SPY": 1.048033849034653,
+      "60/40": 1.2111430067259508,
+      "Equal Weight": 1.2609201066630995,
+      "Risk Parity (simplified)": 1.3730472262016276
+    },
+    {
+      "date": "2012-05-31",
+      "Regime-Aware Strategy": 1.1069251384285428,
+      "Buy & Hold SPY": 0.985093208654639,
+      "60/40": 1.1813936480888432,
+      "Equal Weight": 1.2040036780347116,
+      "Risk Parity (simplified)": 1.335647287083666
+    },
+    {
+      "date": "2012-06-30",
+      "Regime-Aware Strategy": 1.1238894983575383,
+      "Buy & Hold SPY": 1.0250696335976062,
+      "60/40": 1.2081758584799753,
+      "Equal Weight": 1.235784178093386,
+      "Risk Parity (simplified)": 1.3567292776244193
+    },
+    {
+      "date": "2012-07-31",
+      "Regime-Aware Strategy": 1.1457709405305208,
+      "Buy & Hold SPY": 1.0371958429364936,
+      "60/40": 1.2235096148587663,
+      "Equal Weight": 1.2535037720809894,
+      "Risk Parity (simplified)": 1.378422926448989
+    },
+    {
+      "date": "2012-08-31",
+      "Regime-Aware Strategy": 1.158340326900162,
+      "Buy & Hold SPY": 1.0631804935084341,
+      "60/40": 1.2413264905799122,
+      "Equal Weight": 1.283256432249958,
+      "Risk Parity (simplified)": 1.3966045100824365
+    },
+    {
+      "date": "2012-09-30",
+      "Regime-Aware Strategy": 1.171050644493449,
+      "Buy & Hold SPY": 1.0901323954104094,
+      "60/40": 1.2584704755772231,
+      "Equal Weight": 1.3044626009992613,
+      "Risk Parity (simplified)": 1.4115840821853511
+    },
+    {
+      "date": "2012-10-31",
+      "Regime-Aware Strategy": 1.145538644305059,
+      "Buy & Hold SPY": 1.070294255979112,
+      "60/40": 1.2427271022924027,
+      "Equal Weight": 1.2839508339447856,
+      "Risk Parity (simplified)": 1.3952445403022191
+    },
+    {
+      "date": "2012-11-30",
+      "Regime-Aware Strategy": 1.1532356731063924,
+      "Buy & Hold SPY": 1.0763517562611629,
+      "60/40": 1.251810606277683,
+      "Equal Weight": 1.2979998148762408,
+      "Risk Parity (simplified)": 1.4085216191395502
+    },
+    {
+      "date": "2012-12-31",
+      "Regime-Aware Strategy": 1.1393962225267644,
+      "Buy & Hold SPY": 1.0859686652473768,
+      "60/40": 1.253811332659125,
+      "Equal Weight": 1.3076197327252448,
+      "Risk Parity (simplified)": 1.4110007493414654
+    },
+    {
+      "date": "2013-01-31",
+      "Regime-Aware Strategy": 1.1386027962097163,
+      "Buy & Hold SPY": 1.1415595728064867,
+      "60/40": 1.285830078928694,
+      "Equal Weight": 1.326490927582842,
+      "Risk Parity (simplified)": 1.42114108784375
+    },
+    {
+      "date": "2013-02-28",
+      "Regime-Aware Strategy": 1.13595716039912,
+      "Buy & Hold SPY": 1.1561242401110035,
+      "60/40": 1.3014788808496163,
+      "Equal Weight": 1.3156230615262106,
+      "Risk Parity (simplified)": 1.4135813433402278
+    },
+    {
+      "date": "2013-03-31",
+      "Regime-Aware Strategy": 1.1654400703086538,
+      "Buy & Hold SPY": 1.2000242490487192,
+      "60/40": 1.3326231020467803,
+      "Equal Weight": 1.3333199002638871,
+      "Risk Parity (simplified)": 1.4273580524834837
+    },
+    {
+      "date": "2013-04-30",
+      "Regime-Aware Strategy": 1.1897625616399419,
+      "Buy & Hold SPY": 1.2230793068435062,
+      "60/40": 1.3561039444872482,
+      "Equal Weight": 1.3412773230440063,
+      "Risk Parity (simplified)": 1.4345712145299732
+    },
+    {
+      "date": "2013-05-31",
+      "Regime-Aware Strategy": 1.2048170813332353,
+      "Buy & Hold SPY": 1.2519561143500153,
+      "60/40": 1.3584703787416286,
+      "Equal Weight": 1.3147084227854198,
+      "Risk Parity (simplified)": 1.399980910360121
+    },
+    {
+      "date": "2013-06-30",
+      "Regime-Aware Strategy": 1.1823951990866046,
+      "Buy & Hold SPY": 1.2352490326021497,
+      "60/40": 1.3337402789362134,
+      "Equal Weight": 1.2672879787647926,
+      "Risk Parity (simplified)": 1.3550850690664376
+    },
+    {
+      "date": "2013-07-31",
+      "Regime-Aware Strategy": 1.2349082946393901,
+      "Buy & Hold SPY": 1.2990823456668923,
+      "60/40": 1.3732083181034516,
+      "Equal Weight": 1.310830122290367,
+      "Risk Parity (simplified)": 1.390228636144457
+    },
+    {
+      "date": "2013-08-31",
+      "Regime-Aware Strategy": 1.233965103936589,
+      "Buy & Hold SPY": 1.26012020495208,
+      "60/40": 1.3406658213723628,
+      "Equal Weight": 1.3008213327464522,
+      "Risk Parity (simplified)": 1.3768926557498713
+    },
+    {
+      "date": "2013-09-30",
+      "Regime-Aware Strategy": 1.2613841081728967,
+      "Buy & Hold SPY": 1.2999986813206128,
+      "60/40": 1.3760173480589721,
+      "Equal Weight": 1.3341251657496846,
+      "Risk Parity (simplified)": 1.4086698679759933
+    },
+    {
+      "date": "2013-10-31",
+      "Regime-Aware Strategy": 1.3005507607569664,
+      "Buy & Hold SPY": 1.3601969813963635,
+      "60/40": 1.4185250105147524,
+      "Equal Weight": 1.3629317592419943,
+      "Risk Parity (simplified)": 1.438109626117953
+    },
+    {
+      "date": "2013-11-30",
+      "Regime-Aware Strategy": 1.331596453464972,
+      "Buy & Hold SPY": 1.4005106219624577,
+      "60/40": 1.4387654649531123,
+      "Equal Weight": 1.3624830374692418,
+      "Risk Parity (simplified)": 1.4376558076349277
+    },
+    {
+      "date": "2013-12-31",
+      "Regime-Aware Strategy": 1.358717212216109,
+      "Buy & Hold SPY": 1.4368213379907124,
+      "60/40": 1.449102578859131,
+      "Equal Weight": 1.363409330270146,
+      "Risk Parity (simplified)": 1.436522957534973
+    },
+    {
+      "date": "2014-01-31",
+      "Regime-Aware Strategy": 1.317323227076551,
+      "Buy & Hold SPY": 1.386174965311405,
+      "60/40": 1.4361947461670654,
+      "Equal Weight": 1.3494745873200114,
+      "Risk Parity (simplified)": 1.4332941636219885
+    },
+    {
+      "date": "2014-02-28",
+      "Regime-Aware Strategy": 1.3711015823156332,
+      "Buy & Hold SPY": 1.4492677666406337,
+      "60/40": 1.4774470085204034,
+      "Equal Weight": 1.3988455040178929,
+      "Risk Parity (simplified)": 1.4757233568597807
+    },
+    {
+      "date": "2014-03-31",
+      "Regime-Aware Strategy": 1.3570295052586852,
+      "Buy & Hold SPY": 1.4612901666078133,
+      "60/40": 1.4814704753520416,
+      "Equal Weight": 1.3949460141293661,
+      "Risk Parity (simplified)": 1.470353822351289
+    },
+    {
+      "date": "2014-04-30",
+      "Regime-Aware Strategy": 1.3484917296104613,
+      "Buy & Hold SPY": 1.47144868652207,
+      "60/40": 1.4921386014196505,
+      "Equal Weight": 1.4017062219015453,
+      "Risk Parity (simplified)": 1.4810583844317258
+    },
+    {
+      "date": "2014-05-31",
+      "Regime-Aware Strategy": 1.374491051152644,
+      "Buy & Hold SPY": 1.505596035756723,
+      "60/40": 1.5238097163427926,
+      "Equal Weight": 1.4219200366618343,
+      "Risk Parity (simplified)": 1.5027205549121647
+    },
+    {
+      "date": "2014-06-30",
+      "Regime-Aware Strategy": 1.4098921603737173,
+      "Buy & Hold SPY": 1.5366787740970331,
+      "60/40": 1.5413621662738912,
+      "Equal Weight": 1.4533566665229667,
+      "Risk Parity (simplified)": 1.5258972660896837
+    },
+    {
+      "date": "2014-07-31",
+      "Regime-Aware Strategy": 1.395000499548859,
+      "Buy & Hold SPY": 1.5160291340232457,
+      "60/40": 1.5275663671010926,
+      "Equal Weight": 1.4308534836121087,
+      "Risk Parity (simplified)": 1.5069305605998577
+    },
+    {
+      "date": "2014-08-31",
+      "Regime-Aware Strategy": 1.4586570546820221,
+      "Buy & Hold SPY": 1.5758564456315804,
+      "60/40": 1.5752206004100027,
+      "Equal Weight": 1.4640944891314849,
+      "Risk Parity (simplified)": 1.5359097302398237
+    },
+    {
+      "date": "2014-09-30",
+      "Regime-Aware Strategy": 1.432241829717532,
+      "Buy & Hold SPY": 1.554116257705116,
+      "60/40": 1.555561985629751,
+      "Equal Weight": 1.4071584051121147,
+      "Risk Parity (simplified)": 1.4839574353928509
+    },
+    {
+      "date": "2014-10-31",
+      "Regime-Aware Strategy": 1.4696273403137874,
+      "Buy & Hold SPY": 1.5907170831984119,
+      "60/40": 1.5871007464976052,
+      "Equal Weight": 1.422719328103117,
+      "Risk Parity (simplified)": 1.4980419284659907
+    },
+    {
+      "date": "2014-11-30",
+      "Regime-Aware Strategy": 1.500015505411465,
+      "Buy & Hold SPY": 1.634416799389304,
+      "60/40": 1.621438493924802,
+      "Equal Weight": 1.424610543558638,
+      "Risk Parity (simplified)": 1.5006272248016137
+    },
+    {
+      "date": "2014-12-31",
+      "Regime-Aware Strategy": 1.499841001478564,
+      "Buy & Hold SPY": 1.6302707248780577,
+      "60/40": 1.6198044727316063,
+      "Equal Weight": 1.405271031133491,
+      "Risk Parity (simplified)": 1.4857514684741577
+    },
+    {
+      "date": "2015-01-31",
+      "Regime-Aware Strategy": 1.5158852819182629,
+      "Buy & Hold SPY": 1.5819674989487185,
+      "60/40": 1.6188827575307738,
+      "Equal Weight": 1.42206299327673,
+      "Risk Parity (simplified)": 1.5170818384970273
+    },
+    {
+      "date": "2015-02-28",
+      "Regime-Aware Strategy": 1.583539467065727,
+      "Buy & Hold SPY": 1.6708813613459896,
+      "60/40": 1.6574421457674784,
+      "Equal Weight": 1.4478501299687052,
+      "Risk Parity (simplified)": 1.5323687665631613
+    },
+    {
+      "date": "2015-03-31",
+      "Regime-Aware Strategy": 1.566176633159685,
+      "Buy & Hold SPY": 1.644639348513774,
+      "60/40": 1.6474676145753138,
+      "Equal Weight": 1.4306963754504722,
+      "Risk Parity (simplified)": 1.5196850124088417
+    },
+    {
+      "date": "2015-04-30",
+      "Regime-Aware Strategy": 1.567927195078591,
+      "Buy & Hold SPY": 1.6608123651100868,
+      "60/40": 1.6530068518513565,
+      "Equal Weight": 1.4513436116877831,
+      "Risk Parity (simplified)": 1.5354447627448027
+    },
+    {
+      "date": "2015-05-31",
+      "Regime-Aware Strategy": 1.5912546280050146,
+      "Buy & Hold SPY": 1.6821638356573827,
+      "60/40": 1.6629982772210254,
+      "Equal Weight": 1.444721659753669,
+      "Risk Parity (simplified)": 1.5308619254890368
+    },
+    {
+      "date": "2015-06-30",
+      "Regime-Aware Strategy": 1.5759289265415148,
+      "Buy & Hold SPY": 1.6479955340724766,
+      "60/40": 1.6318754611666537,
+      "Equal Weight": 1.4210332052482675,
+      "Risk Parity (simplified)": 1.5067405007298824
+    },
+    {
+      "date": "2015-07-31",
+      "Regime-Aware Strategy": 1.6012823386508437,
+      "Buy & Hold SPY": 1.6852222927145886,
+      "60/40": 1.6639026238301948,
+      "Equal Weight": 1.4051116187386747,
+      "Risk Parity (simplified)": 1.497165145873955
+    },
+    {
+      "date": "2015-08-31",
+      "Regime-Aware Strategy": 1.5965978922636779,
+      "Buy & Hold SPY": 1.5825084505370681,
+      "60/40": 1.6035772424977202,
+      "Equal Weight": 1.3578696459323676,
+      "Risk Parity (simplified)": 1.4564784914629685
+    },
+    {
+      "date": "2015-09-30",
+      "Regime-Aware Strategy": 1.616201652402169,
+      "Buy & Hold SPY": 1.5421287294817143,
+      "60/40": 1.5891315309037066,
+      "Equal Weight": 1.331410642967025,
+      "Risk Parity (simplified)": 1.438296585854314
+    },
+    {
+      "date": "2015-10-31",
+      "Regime-Aware Strategy": 1.6101738580370197,
+      "Buy & Hold SPY": 1.6733015775801052,
+      "60/40": 1.6661695577691102,
+      "Equal Weight": 1.3851263772989568,
+      "Risk Parity (simplified)": 1.4717708779749161
+    },
+    {
+      "date": "2015-11-30",
+      "Regime-Aware Strategy": 1.6127085659166334,
+      "Buy & Hold SPY": 1.6794180521347213,
+      "60/40": 1.6669384682242967,
+      "Equal Weight": 1.3658786144492086,
+      "Risk Parity (simplified)": 1.4539272985042653
+    },
+    {
+      "date": "2015-12-31",
+      "Regime-Aware Strategy": 1.6072393504914395,
+      "Buy & Hold SPY": 1.6503933327570208,
+      "60/40": 1.6466290574217115,
+      "Equal Weight": 1.3350388948159995,
+      "Risk Parity (simplified)": 1.4300771550689508
+    },
+    {
+      "date": "2016-01-31",
+      "Regime-Aware Strategy": 1.5866608821646542,
+      "Buy & Hold SPY": 1.5682261271412048,
+      "60/40": 1.6193935098547574,
+      "Equal Weight": 1.3090317203013695,
+      "Risk Parity (simplified)": 1.425625166411329
+    },
+    {
+      "date": "2016-02-29",
+      "Regime-Aware Strategy": 1.5773872019257675,
+      "Buy & Hold SPY": 1.5669307444238167,
+      "60/40": 1.6281837222820559,
+      "Equal Weight": 1.3226987644611388,
+      "Risk Parity (simplified)": 1.4456226726695638
+    },
+    {
+      "date": "2016-03-31",
+      "Regime-Aware Strategy": 1.5754027179952823,
+      "Buy & Hold SPY": 1.672331908671195,
+      "60/40": 1.6934597840038546,
+      "Equal Weight": 1.3835750412855035,
+      "Risk Parity (simplified)": 1.4879696960466673
+    },
+    {
+      "date": "2016-04-30",
+      "Regime-Aware Strategy": 1.594153108756831,
+      "Buy & Hold SPY": 1.6789226682451737,
+      "60/40": 1.696380114765786,
+      "Equal Weight": 1.4051932746369613,
+      "Risk Parity (simplified)": 1.5023595149198108
+    },
+    {
+      "date": "2016-05-31",
+      "Regime-Aware Strategy": 1.5687187952453647,
+      "Buy & Hold SPY": 1.7074842381183315,
+      "60/40": 1.713019405546503,
+      "Equal Weight": 1.4042605602429892,
+      "Risk Parity (simplified)": 1.5019037268782622
+    },
+    {
+      "date": "2016-06-30",
+      "Regime-Aware Strategy": 1.635359188585272,
+      "Buy & Hold SPY": 1.7134191744773992,
+      "60/40": 1.7377414959290876,
+      "Equal Weight": 1.4404518280186014,
+      "Risk Parity (simplified)": 1.5400631394181092
+    },
+    {
+      "date": "2016-07-31",
+      "Regime-Aware Strategy": 1.667098725256281,
+      "Buy & Hold SPY": 1.7759094858469064,
+      "60/40": 1.7774695759452324,
+      "Equal Weight": 1.4750530040827166,
+      "Risk Parity (simplified)": 1.566492330814404
+    },
+    {
+      "date": "2016-08-31",
+      "Regime-Aware Strategy": 1.6492269886260913,
+      "Buy & Hold SPY": 1.778035783097753,
+      "60/40": 1.771541272374284,
+      "Equal Weight": 1.4743221296100955,
+      "Risk Parity (simplified)": 1.56226048271532
+    },
+    {
+      "date": "2016-09-30",
+      "Regime-Aware Strategy": 1.654710228322186,
+      "Buy & Hold SPY": 1.7781398122493584,
+      "60/40": 1.7732813301353936,
+      "Equal Weight": 1.4914546686029566,
+      "Risk Parity (simplified)": 1.575965543751005
+    },
+    {
+      "date": "2016-10-31",
+      "Regime-Aware Strategy": 1.6095599963279479,
+      "Buy & Hold SPY": 1.7473117255505843,
+      "60/40": 1.744232060484992,
+      "Equal Weight": 1.4608334845949142,
+      "Risk Parity (simplified)": 1.5475496520255774
+    },
+    {
+      "date": "2016-11-30",
+      "Regime-Aware Strategy": 1.5461189575507297,
+      "Buy & Hold SPY": 1.8116798363665392,
+      "60/40": 1.7532907911937723,
+      "Equal Weight": 1.4429850075404014,
+      "Risk Parity (simplified)": 1.519021703128165
+    },
+    {
+      "date": "2016-12-31",
+      "Regime-Aware Strategy": 1.537344811339643,
+      "Buy & Hold SPY": 1.8484059364015573,
+      "60/40": 1.7737522517542603,
+      "Equal Weight": 1.4575315216510631,
+      "Risk Parity (simplified)": 1.529573214780668
+    },
+    {
+      "date": "2017-01-31",
+      "Regime-Aware Strategy": 1.5625889394050791,
+      "Buy & Hold SPY": 1.8814825179743317,
+      "60/40": 1.7943440619338782,
+      "Equal Weight": 1.4924059820450941,
+      "Risk Parity (simplified)": 1.5588795118665264
+    },
+    {
+      "date": "2017-02-28",
+      "Regime-Aware Strategy": 1.606395612210411,
+      "Buy & Hold SPY": 1.9554095891434584,
+      "60/40": 1.841833216158929,
+      "Equal Weight": 1.520566628283953,
+      "Risk Parity (simplified)": 1.5853475149904277
+    },
+    {
+      "date": "2017-03-31",
+      "Regime-Aware Strategy": 1.6198795794994971,
+      "Buy & Hold SPY": 1.9578531020467365,
+      "60/40": 1.8437938594284482,
+      "Equal Weight": 1.5279297785656754,
+      "Risk Parity (simplified)": 1.593246175827691
+    },
+    {
+      "date": "2017-04-30",
+      "Regime-Aware Strategy": 1.6417155596646682,
+      "Buy & Hold SPY": 1.9772870662460562,
+      "60/40": 1.8629522466394264,
+      "Equal Weight": 1.5449653564741657,
+      "Risk Parity (simplified)": 1.6113222322771033
+    },
+    {
+      "date": "2017-05-31",
+      "Regime-Aware Strategy": 1.667273689588649,
+      "Buy & Hold SPY": 2.005192519864439,
+      "60/40": 1.8848877238896424,
+      "Equal Weight": 1.5617331302854034,
+      "Risk Parity (simplified)": 1.6289103867703685
+    },
+    {
+      "date": "2017-06-30",
+      "Regime-Aware Strategy": 1.668830853205068,
+      "Buy & Hold SPY": 2.0179756513177263,
+      "60/40": 1.8882529516365438,
+      "Equal Weight": 1.5604975912203292,
+      "Risk Parity (simplified)": 1.6244064284107467
+    },
+    {
+      "date": "2017-07-31",
+      "Regime-Aware Strategy": 1.716612519472371,
+      "Buy & Hold SPY": 2.0594528066625535,
+      "60/40": 1.9143654181437921,
+      "Equal Weight": 1.5948485015084466,
+      "Risk Parity (simplified)": 1.6509340954688494
+    },
+    {
+      "date": "2017-08-31",
+      "Regime-Aware Strategy": 1.725294885291732,
+      "Buy & Hold SPY": 2.0654618821071313,
+      "60/40": 1.9288704643018584,
+      "Equal Weight": 1.6170298599872128,
+      "Risk Parity (simplified)": 1.6730926534850599
+    },
+    {
+      "date": "2017-09-30",
+      "Regime-Aware Strategy": 1.7587819592118412,
+      "Buy & Hold SPY": 2.107079843106456,
+      "60/40": 1.9410619508789202,
+      "Equal Weight": 1.6242818760633988,
+      "Risk Parity (simplified)": 1.673144795669982
+    },
+    {
+      "date": "2017-10-31",
+      "Regime-Aware Strategy": 1.8048565251493895,
+      "Buy & Hold SPY": 2.156731345448577,
+      "60/40": 1.967022662626026,
+      "Equal Weight": 1.6500458669079618,
+      "Risk Parity (simplified)": 1.6924913299465574
+    },
+    {
+      "date": "2017-11-30",
+      "Regime-Aware Strategy": 1.8040373161775745,
+      "Buy & Hold SPY": 2.2226538862214107,
+      "60/40": 2.000887922377671,
+      "Equal Weight": 1.66672049836251,
+      "Risk Parity (simplified)": 1.705804225090173
+    },
+    {
+      "date": "2017-12-31",
+      "Regime-Aware Strategy": 1.8274538036600416,
+      "Buy & Hold SPY": 2.2496098906814774,
+      "60/40": 2.016911250683877,
+      "Equal Weight": 1.690631635548707,
+      "Risk Parity (simplified)": 1.7257055441390394
+    },
+    {
+      "date": "2018-01-31",
+      "Regime-Aware Strategy": 1.95543333439774,
+      "Buy & Hold SPY": 2.376395638980747,
+      "60/40": 2.067761349052558,
+      "Equal Weight": 1.7416781226839122,
+      "Risk Parity (simplified)": 1.758027351823345
+    },
+    {
+      "date": "2018-02-28",
+      "Regime-Aware Strategy": 1.8905444936877516,
+      "Buy & Hold SPY": 2.289989465216899,
+      "60/40": 2.0148979711454014,
+      "Equal Weight": 1.690248145349197,
+      "Risk Parity (simplified)": 1.716354119810905
+    },
+    {
+      "date": "2018-03-31",
+      "Regime-Aware Strategy": 1.8636159105110557,
+      "Buy & Hold SPY": 2.2272193007775796,
+      "60/40": 1.9910613515489435,
+      "Equal Weight": 1.6936943102559983,
+      "Risk Parity (simplified)": 1.7282738372495507
+    },
+    {
+      "date": "2018-04-30",
+      "Regime-Aware Strategy": 1.8606951843793464,
+      "Buy & Hold SPY": 2.2387297601029137,
+      "60/40": 1.9870502870857067,
+      "Equal Weight": 1.6931286554799507,
+      "Risk Parity (simplified)": 1.724082115640618
+    },
+    {
+      "date": "2018-05-31",
+      "Regime-Aware Strategy": 1.891126944632925,
+      "Buy & Hold SPY": 2.29315195142571,
+      "60/40": 2.023861979261704,
+      "Equal Weight": 1.7177550950895375,
+      "Risk Parity (simplified)": 1.7414928567256418
+    },
+    {
+      "date": "2018-06-30",
+      "Regime-Aware Strategy": 1.8828255555520303,
+      "Buy & Hold SPY": 2.3063391848510095,
+      "60/40": 2.032436409576568,
+      "Equal Weight": 1.70423224180585,
+      "Risk Parity (simplified)": 1.7341508191785278
+    },
+    {
+      "date": "2018-07-31",
+      "Regime-Aware Strategy": 1.86756146630827,
+      "Buy & Hold SPY": 2.3917808179035616,
+      "60/40": 2.0733210437992406,
+      "Equal Weight": 1.7167639178273786,
+      "Risk Parity (simplified)": 1.7373143731956067
+    },
+    {
+      "date": "2018-08-31",
+      "Regime-Aware Strategy": 1.906618170911848,
+      "Buy & Hold SPY": 2.468126493587553,
+      "60/40": 2.1214180884522054,
+      "Equal Weight": 1.731967029294696,
+      "Risk Parity (simplified)": 1.7521534389990758
+    },
+    {
+      "date": "2018-09-30",
+      "Regime-Aware Strategy": 1.9016493425010739,
+      "Buy & Hold SPY": 2.4828004647612216,
+      "60/40": 2.1187495970894177,
+      "Equal Weight": 1.725138184597433,
+      "Risk Parity (simplified)": 1.7390031498848708
+    },
+    {
+      "date": "2018-10-31",
+      "Regime-Aware Strategy": 1.7487431860034215,
+      "Buy & Hold SPY": 2.311228408456542,
+      "60/40": 2.028322615001266,
+      "Equal Weight": 1.636037986669551,
+      "Risk Parity (simplified)": 1.6774196421799885
+    },
+    {
+      "date": "2018-11-30",
+      "Regime-Aware Strategy": 1.7573527034100525,
+      "Buy & Hold SPY": 2.3540999939926803,
+      "60/40": 2.061654811354689,
+      "Equal Weight": 1.6405944129744698,
+      "Risk Parity (simplified)": 1.6846502555483862
+    },
+    {
+      "date": "2018-12-31",
+      "Regime-Aware Strategy": 1.666720949151831,
+      "Buy & Hold SPY": 2.146825279376878,
+      "60/40": 1.9758627470886583,
+      "Equal Weight": 1.5943998862329087,
+      "Risk Parity (simplified)": 1.6833371192260447
+    },
+    {
+      "date": "2019-01-31",
+      "Regime-Aware Strategy": 1.7450687720682232,
+      "Buy & Hold SPY": 2.318712207015079,
+      "60/40": 2.0758821260223677,
+      "Equal Weight": 1.6864631719412873,
+      "Risk Parity (simplified)": 1.7364177861118957
+    },
+    {
+      "date": "2019-02-28",
+      "Regime-Aware Strategy": 1.747388353318598,
+      "Buy & Hold SPY": 2.3938748807694035,
+      "60/40": 2.111858461416586,
+      "Equal Weight": 1.7076338850121204,
+      "Risk Parity (simplified)": 1.7414798507028357
+    },
+    {
+      "date": "2019-03-31",
+      "Regime-Aware Strategy": 1.757031720781596,
+      "Buy & Hold SPY": 2.4372053667320612,
+      "60/40": 2.1572044503257732,
+      "Equal Weight": 1.7313855053428517,
+      "Risk Parity (simplified)": 1.7718300480480027
+    },
+    {
+      "date": "2019-04-30",
+      "Regime-Aware Strategy": 1.7934958530634462,
+      "Buy & Hold SPY": 2.536771667733818,
+      "60/40": 2.2056026100408057,
+      "Equal Weight": 1.7599492453107277,
+      "Risk Parity (simplified)": 1.7870445007713667
+    },
+    {
+      "date": "2019-05-31",
+      "Regime-Aware Strategy": 1.7277827060047999,
+      "Buy & Hold SPY": 2.374997985350935,
+      "60/40": 2.1480817264516667,
+      "Equal Weight": 1.711732376760888,
+      "Risk Parity (simplified)": 1.7658006322498192
+    },
+    {
+      "date": "2019-06-30",
+      "Regime-Aware Strategy": 1.7787934336704279,
+      "Buy & Hold SPY": 2.5402661681081766,
+      "60/40": 2.2481764544086777,
+      "Equal Weight": 1.7947739970889358,
+      "Risk Parity (simplified)": 1.8287888690486198
+    },
+    {
+      "date": "2019-07-31",
+      "Regime-Aware Strategy": 1.7994675188002183,
+      "Buy & Hold SPY": 2.5786737308809786,
+      "60/40": 2.2688857743990423,
+      "Equal Weight": 1.7936709774560393,
+      "Risk Parity (simplified)": 1.8288900503768029
+    },
+    {
+      "date": "2019-08-31",
+      "Regime-Aware Strategy": 1.828492871858531,
+      "Buy & Hold SPY": 2.535497530406547,
+      "60/40": 2.281947820971751,
+      "Equal Weight": 1.8051449264338086,
+      "Risk Parity (simplified)": 1.8628177367235366
+    },
+    {
+      "date": "2019-09-30",
+      "Regime-Aware Strategy": 1.7838490409106549,
+      "Buy & Hold SPY": 2.584832549695896,
+      "60/40": 2.2977311929738278,
+      "Equal Weight": 1.8101686536253685,
+      "Risk Parity (simplified)": 1.858945525938551
+    },
+    {
+      "date": "2019-10-31",
+      "Regime-Aware Strategy": 1.835840936720406,
+      "Buy & Hold SPY": 2.641968583196213,
+      "60/40": 2.3299145684121143,
+      "Equal Weight": 1.84710849951102,
+      "Risk Parity (simplified)": 1.8862450709923382
+    },
+    {
+      "date": "2019-11-30",
+      "Regime-Aware Strategy": 1.8540606713266135,
+      "Buy & Hold SPY": 2.737604780066254,
+      "60/40": 2.374103731545561,
+      "Equal Weight": 1.8630694447646374,
+      "Risk Parity (simplified)": 1.895111253724427
+    },
+    {
+      "date": "2019-12-31",
+      "Regime-Aware Strategy": 1.9178896876888487,
+      "Buy & Hold SPY": 2.817147520662971,
+      "60/40": 2.4066547567514416,
+      "Equal Weight": 1.9115480267663727,
+      "Risk Parity (simplified)": 1.9340514793980565
+    },
+    {
+      "date": "2020-01-31",
+      "Regime-Aware Strategy": 2.008496591542806,
+      "Buy & Hold SPY": 2.8160096468723097,
+      "60/40": 2.43941386113755,
+      "Equal Weight": 1.9117656889599075,
+      "Risk Parity (simplified)": 1.9431694924005374
+    },
+    {
+      "date": "2020-02-29",
+      "Regime-Aware Strategy": 2.012594701419834,
+      "Buy & Hold SPY": 2.5930772262604718,
+      "60/40": 2.352421434211428,
+      "Equal Weight": 1.8521949057427685,
+      "Risk Parity (simplified)": 1.899022132302166
+    },
+    {
+      "date": "2020-03-31",
+      "Regime-Aware Strategy": 2.0617709199808987,
+      "Buy & Hold SPY": 2.269277407652148,
+      "60/40": 2.211137301774219,
+      "Equal Weight": 1.7033321383561861,
+      "Risk Parity (simplified)": 1.8024218145126927
+    },
+    {
+      "date": "2020-04-30",
+      "Regime-Aware Strategy": 2.166227464866635,
+      "Buy & Hold SPY": 2.5574377180399708,
+      "60/40": 2.3819472558510837,
+      "Equal Weight": 1.811186515692507,
+      "Risk Parity (simplified)": 1.8781057890863393
+    },
+    {
+      "date": "2020-05-31",
+      "Regime-Aware Strategy": 2.2048765027919393,
+      "Buy & Hold SPY": 2.6792875028754506,
+      "60/40": 2.45309436033788,
+      "Equal Weight": 1.8767775729333693,
+      "Risk Parity (simplified)": 1.9255645893866482
+    },
+    {
+      "date": "2020-06-30",
+      "Regime-Aware Strategy": 2.23176617936146,
+      "Buy & Hold SPY": 2.7268033306910873,
+      "60/40": 2.479590274313847,
+      "Equal Weight": 1.933446370011368,
+      "Risk Parity (simplified)": 1.9661228961226453
+    },
+    {
+      "date": "2020-07-31",
+      "Regime-Aware Strategy": 2.290994818453465,
+      "Buy & Hold SPY": 2.8873906411858705,
+      "60/40": 2.575669261596741,
+      "Equal Weight": 2.029847147931086,
+      "Risk Parity (simplified)": 2.038769568643719
+    },
+    {
+      "date": "2020-08-31",
+      "Regime-Aware Strategy": 2.3340007015634314,
+      "Buy & Hold SPY": 3.0889217744735875,
+      "60/40": 2.673511420191273,
+      "Equal Weight": 2.0911183806254576,
+      "Risk Parity (simplified)": 2.0641853943622963
+    },
+    {
+      "date": "2020-09-30",
+      "Regime-Aware Strategy": 2.305980689819056,
+      "Buy & Hold SPY": 2.97326069851912,
+      "60/40": 2.616903492504793,
+      "Equal Weight": 2.0433325615954607,
+      "Risk Parity (simplified)": 2.0403373195543404
+    },
+    {
+      "date": "2020-10-31",
+      "Regime-Aware Strategy": 2.2703742485640532,
+      "Buy & Hold SPY": 2.8991263016464415,
+      "60/40": 2.5632742252294216,
+      "Equal Weight": 2.0135194721304046,
+      "Risk Parity (simplified)": 2.0123858861514416
+    },
+    {
+      "date": "2020-11-30",
+      "Regime-Aware Strategy": 2.3543192852725823,
+      "Buy & Hold SPY": 3.2144849604615935,
+      "60/40": 2.7340323999740646,
+      "Equal Weight": 2.1576843877287164,
+      "Risk Parity (simplified)": 2.0919835445867774
+    },
+    {
+      "date": "2020-12-31",
+      "Regime-Aware Strategy": 2.419291740824681,
+      "Buy & Hold SPY": 3.3335760680204096,
+      "60/40": 2.79213435412137,
+      "Equal Weight": 2.2471575032155022,
+      "Risk Parity (simplified)": 2.1392522310857354
+    },
+    {
+      "date": "2021-01-31",
+      "Regime-Aware Strategy": 2.39435354839235,
+      "Buy & Hold SPY": 3.2996048357438266,
+      "60/40": 2.762838805187498,
+      "Equal Weight": 2.2519185360391174,
+      "Risk Parity (simplified)": 2.1372867211062334
+    },
+    {
+      "date": "2021-02-28",
+      "Regime-Aware Strategy": 2.4288508382138287,
+      "Buy & Hold SPY": 3.3913523936228627,
+      "60/40": 2.7828138674881018,
+      "Equal Weight": 2.2653445414614337,
+      "Risk Parity (simplified)": 2.126272794666705
+    },
+    {
+      "date": "2021-03-31",
+      "Regime-Aware Strategy": 2.453842538982431,
+      "Buy & Hold SPY": 3.545318175357981,
+      "60/40": 2.8320272408925957,
+      "Equal Weight": 2.2645883947951075,
+      "Risk Parity (simplified)": 2.1165511516283364
+    },
+    {
+      "date": "2021-04-30",
+      "Regime-Aware Strategy": 2.452571207017702,
+      "Buy & Hold SPY": 3.73290207633395,
+      "60/40": 2.933228895190199,
+      "Equal Weight": 2.3403312672303236,
+      "Risk Parity (simplified)": 2.1723834759395704
+    },
+    {
+      "date": "2021-05-31",
+      "Regime-Aware Strategy": 2.461529315314057,
+      "Buy & Hold SPY": 3.757411930531966,
+      "60/40": 2.949740523786035,
+      "Equal Weight": 2.382061161013165,
+      "Risk Parity (simplified)": 2.2074850812973685
+    },
+    {
+      "date": "2021-06-30",
+      "Regime-Aware Strategy": 2.515313151178126,
+      "Buy & Hold SPY": 3.841681111089943,
+      "60/40": 3.0014968034545633,
+      "Equal Weight": 2.4124324155029324,
+      "Risk Parity (simplified)": 2.2270954068174103
+    },
+    {
+      "date": "2021-07-31",
+      "Regime-Aware Strategy": 2.5195662305888638,
+      "Buy & Hold SPY": 3.935467054260722,
+      "60/40": 3.069347883960004,
+      "Equal Weight": 2.43223986054542,
+      "Risk Parity (simplified)": 2.2591249137645533
+    },
+    {
+      "date": "2021-08-31",
+      "Regime-Aware Strategy": 2.554381166162218,
+      "Buy & Hold SPY": 4.052585710497123,
+      "60/40": 3.1193080352564015,
+      "Equal Weight": 2.456042612800998,
+      "Risk Parity (simplified)": 2.2732136111148917
+    },
+    {
+      "date": "2021-09-30",
+      "Regime-Aware Strategy": 2.5529354580235237,
+      "Buy & Hold SPY": 3.863712727160835,
+      "60/40": 3.012129725285273,
+      "Equal Weight": 2.3979322013306597,
+      "Risk Parity (simplified)": 2.2203133753164686
+    },
+    {
+      "date": "2021-10-31",
+      "Regime-Aware Strategy": 2.552657663665542,
+      "Buy & Hold SPY": 4.134804491128946,
+      "60/40": 3.1335751338984914,
+      "Equal Weight": 2.4789385122522667,
+      "Risk Parity (simplified)": 2.2768102848481484
+    },
+    {
+      "date": "2021-11-30",
+      "Regime-Aware Strategy": 2.5520985361679482,
+      "Buy & Hold SPY": 4.10158197570406,
+      "60/40": 3.1321034486720176,
+      "Equal Weight": 2.438061087004032,
+      "Risk Parity (simplified)": 2.2608046708247267
+    },
+    {
+      "date": "2021-12-31",
+      "Regime-Aware Strategy": 2.61081542580312,
+      "Buy & Hold SPY": 4.291270488980963,
+      "60/40": 3.21243549526028,
+      "Equal Weight": 2.491135194379162,
+      "Risk Parity (simplified)": 2.297506167794723
+    },
+    {
+      "date": "2022-01-31",
+      "Regime-Aware Strategy": 2.6098629070751866,
+      "Buy & Hold SPY": 4.064944373707872,
+      "60/40": 3.083588217879213,
+      "Equal Weight": 2.4186586886857984,
+      "Risk Parity (simplified)": 2.2358375615364663
+    },
+    {
+      "date": "2022-02-28",
+      "Regime-Aware Strategy": 2.667655504380997,
+      "Buy & Hold SPY": 3.944958908485111,
+      "60/40": 3.025201779798175,
+      "Equal Weight": 2.412242518750616,
+      "Risk Parity (simplified)": 2.235621173939346
+    },
+    {
+      "date": "2022-03-31",
+      "Regime-Aware Strategy": 2.701918713691476,
+      "Buy & Hold SPY": 4.093250852379699,
+      "60/40": 3.04427237767276,
+      "Equal Weight": 2.426168608986236,
+      "Risk Parity (simplified)": 2.228162965344345
+    },
+    {
+      "date": "2022-04-30",
+      "Regime-Aware Strategy": 2.6117727802586375,
+      "Buy & Hold SPY": 3.733991012467377,
+      "60/40": 2.832412510826566,
+      "Equal Weight": 2.2868392741206285,
+      "Risk Parity (simplified)": 2.113555786117562
+    },
+    {
+      "date": "2022-05-31",
+      "Regime-Aware Strategy": 2.6409721736385783,
+      "Buy & Hold SPY": 3.742419131986616,
+      "60/40": 2.8432213811898706,
+      "Equal Weight": 2.2871737495845257,
+      "Risk Parity (simplified)": 2.107881548768085
+    },
+    {
+      "date": "2022-06-30",
+      "Regime-Aware Strategy": 2.5727238483940083,
+      "Buy & Hold SPY": 3.4338179724278755,
+      "60/40": 2.692726934835077,
+      "Equal Weight": 2.164187544480161,
+      "Risk Parity (simplified)": 2.0201940957899374
+    },
+    {
+      "date": "2022-07-31",
+      "Regime-Aware Strategy": 2.5553674059757934,
+      "Buy & Hold SPY": 3.750029670286193,
+      "60/40": 2.8733543489134568,
+      "Equal Weight": 2.2556297611571194,
+      "Risk Parity (simplified)": 2.0866136823475765
+    },
+    {
+      "date": "2022-08-31",
+      "Regime-Aware Strategy": 2.5462934624689195,
+      "Buy & Hold SPY": 3.597020663705983,
+      "60/40": 2.7586766732177184,
+      "Equal Weight": 2.1784279454147892,
+      "Risk Parity (simplified)": 2.0161365114417458
+    },
+    {
+      "date": "2022-09-30",
+      "Regime-Aware Strategy": 2.4917197947556096,
+      "Buy & Hold SPY": 3.2644907479989005,
+      "60/40": 2.553409173789955,
+      "Equal Weight": 2.0045090794459233,
+      "Risk Parity (simplified)": 1.868976096998911
+    },
+    {
+      "date": "2022-10-31",
+      "Regime-Aware Strategy": 2.5383180997136865,
+      "Buy & Hold SPY": 3.529814315290377,
+      "60/40": 2.663046421889751,
+      "Equal Weight": 2.0535607957851263,
+      "Risk Parity (simplified)": 1.8982471498095246
+    },
+    {
+      "date": "2022-11-30",
+      "Regime-Aware Strategy": 2.5565754955167077,
+      "Buy & Hold SPY": 3.7260420131252516,
+      "60/40": 2.790291776761712,
+      "Equal Weight": 2.186228887669321,
+      "Risk Parity (simplified)": 2.0106001998365697
+    },
+    {
+      "date": "2022-12-31",
+      "Regime-Aware Strategy": 2.5383318592462314,
+      "Buy & Hold SPY": 3.51131675997544,
+      "60/40": 2.6771911514583113,
+      "Equal Weight": 2.1185328759853537,
+      "Risk Parity (simplified)": 1.9634163681054242
+    },
+    {
+      "date": "2023-01-31",
+      "Regime-Aware Strategy": 2.550932969234102,
+      "Buy & Hold SPY": 3.732134311891115,
+      "60/40": 2.8165284763038856,
+      "Equal Weight": 2.2558642856147313,
+      "Risk Parity (simplified)": 2.0699287654726612
+    },
+    {
+      "date": "2023-02-28",
+      "Regime-Aware Strategy": 2.4733723163657113,
+      "Buy & Hold SPY": 3.6382982589036468,
+      "60/40": 2.737173348243523,
+      "Equal Weight": 2.1779060423962173,
+      "Risk Parity (simplified)": 2.000720040265857
+    },
+    {
+      "date": "2023-03-31",
+      "Regime-Aware Strategy": 2.531676796135737,
+      "Buy & Hold SPY": 3.77319857406802,
+      "60/40": 2.838802225930667,
+      "Equal Weight": 2.251840583126404,
+      "Risk Parity (simplified)": 2.068497569994178
+    },
+    {
+      "date": "2023-04-30",
+      "Regime-Aware Strategy": 2.539298278235548,
+      "Buy & Hold SPY": 3.8334748227475086,
+      "60/40": 2.8752635986197403,
+      "Equal Weight": 2.2601911689605063,
+      "Risk Parity (simplified)": 2.077417755800426
+    },
+    {
+      "date": "2023-05-31",
+      "Regime-Aware Strategy": 2.5431234889079364,
+      "Buy & Hold SPY": 3.8511712070751507,
+      "60/40": 2.8666794590447875,
+      "Equal Weight": 2.2324230663963553,
+      "Risk Parity (simplified)": 2.047284338474266
+    },
+    {
+      "date": "2023-06-30",
+      "Regime-Aware Strategy": 2.621549888401192,
+      "Buy & Hold SPY": 4.100726299302122,
+      "60/40": 2.963728896270946,
+      "Equal Weight": 2.2972909349605355,
+      "Risk Parity (simplified)": 2.0962646597376624
+    },
+    {
+      "date": "2023-07-31",
+      "Regime-Aware Strategy": 2.6910138372875108,
+      "Buy & Hold SPY": 4.2349561392584,
+      "60/40": 3.014157581511375,
+      "Equal Weight": 2.365815990936639,
+      "Risk Parity (simplified)": 2.144089653312424
+    },
+    {
+      "date": "2023-08-31",
+      "Regime-Aware Strategy": 2.639879300294907,
+      "Buy & Hold SPY": 4.166129866476382,
+      "60/40": 2.9759260812433936,
+      "Equal Weight": 2.306448981990523,
+      "Risk Parity (simplified)": 2.0984699554785715
+    },
+    {
+      "date": "2023-09-30",
+      "Regime-Aware Strategy": 2.5376051620711055,
+      "Buy & Hold SPY": 3.9685116944883556,
+      "60/40": 2.8538587329356697,
+      "Equal Weight": 2.2171615162315232,
+      "Risk Parity (simplified)": 2.0230902254835326
+    },
+    {
+      "date": "2023-10-31",
+      "Regime-Aware Strategy": 2.484581582957485,
+      "Buy & Hold SPY": 3.882360904965703,
+      "60/40": 2.794669720662957,
+      "Equal Weight": 2.1730394262914254,
+      "Risk Parity (simplified)": 1.9947257315658857
+    },
+    {
+      "date": "2023-11-30",
+      "Regime-Aware Strategy": 2.6662113885288794,
+      "Buy & Hold SPY": 4.236990715031915,
+      "60/40": 2.998746187733742,
+      "Equal Weight": 2.3088431488821173,
+      "Risk Parity (simplified)": 2.1054553511645024
+    },
+    {
+      "date": "2023-12-31",
+      "Regime-Aware Strategy": 2.7710194397861896,
+      "Buy & Hold SPY": 4.430431896803077,
+      "60/40": 3.1261092232684273,
+      "Equal Weight": 2.410578023072588,
+      "Risk Parity (simplified)": 2.186249061027138
+    },
+    {
+      "date": "2024-01-31",
+      "Regime-Aware Strategy": 2.795956128143124,
+      "Buy & Hold SPY": 4.500992965578067,
+      "60/40": 3.1568843342926547,
+      "Equal Weight": 2.3926793116967597,
+      "Risk Parity (simplified)": 2.176662363186552
+    },
+    {
+      "date": "2024-02-29",
+      "Regime-Aware Strategy": 2.9000940341518784,
+      "Buy & Hold SPY": 4.7358855151860535,
+      "60/40": 3.2294228547867405,
+      "Equal Weight": 2.4329319801270155,
+      "Risk Parity (simplified)": 2.2037050724376774
+    },
+    {
+      "date": "2024-03-31",
+      "Regime-Aware Strategy": 2.97542492769366,
+      "Buy & Hold SPY": 4.890757962259391,
+      "60/40": 3.30220370250748,
+      "Equal Weight": 2.5044829297557745,
+      "Risk Parity (simplified)": 2.263243126241874
+    },
+    {
+      "date": "2024-04-30",
+      "Regime-Aware Strategy": 2.8786359393360637,
+      "Buy & Hold SPY": 4.693564405033834,
+      "60/40": 3.1809576073964534,
+      "Equal Weight": 2.4408705178965637,
+      "Risk Parity (simplified)": 2.213334085264631
+    },
+    {
+      "date": "2024-05-31",
+      "Regime-Aware Strategy": 2.947701311189326,
+      "Buy & Hold SPY": 4.9309642037154475,
+      "60/40": 3.3003906843027053,
+      "Equal Weight": 2.5166107118478958,
+      "Risk Parity (simplified)": 2.2735028097312835
+    },
+    {
+      "date": "2024-06-30",
+      "Regime-Aware Strategy": 2.952893151345151,
+      "Buy & Hold SPY": 5.104929077026989,
+      "60/40": 3.386294803948431,
+      "Equal Weight": 2.549692688689654,
+      "Risk Parity (simplified)": 2.300901895513454
+    },
+    {
+      "date": "2024-07-31",
+      "Regime-Aware Strategy": 2.9863616692598067,
+      "Buy & Hold SPY": 5.166745250190105,
+      "60/40": 3.450122807236883,
+      "Equal Weight": 2.6111911835270063,
+      "Risk Parity (simplified)": 2.350118820078442
+    },
+    {
+      "date": "2024-08-31",
+      "Regime-Aware Strategy": 3.041359743966409,
+      "Buy & Hold SPY": 5.2874682967497435,
+      "60/40": 3.5170498694609087,
+      "Equal Weight": 2.6379411994687674,
+      "Risk Parity (simplified)": 2.3756883462507874
+    },
+    {
+      "date": "2024-09-30",
+      "Regime-Aware Strategy": 3.1023806953728323,
+      "Buy & Hold SPY": 5.398530991163377,
+      "60/40": 3.5808157803653637,
+      "Equal Weight": 2.6976727761369603,
+      "Risk Parity (simplified)": 2.42405081087332
+    },
+    {
+      "date": "2024-10-31",
+      "Regime-Aware Strategy": 3.0923930224579292,
+      "Buy & Hold SPY": 5.350356409734193,
+      "60/40": 3.513119094931053,
+      "Equal Weight": 2.6532119431893944,
+      "Risk Parity (simplified)": 2.377956924176424
+    },
+    {
+      "date": "2024-11-30",
+      "Regime-Aware Strategy": 3.1881499057831033,
+      "Buy & Hold SPY": 5.669417041147187,
+      "60/40": 3.6531440597770164,
+      "Equal Weight": 2.7003655505829247,
+      "Risk Parity (simplified)": 2.408644972604936
+    },
+    {
+      "date": "2024-12-31",
+      "Regime-Aware Strategy": 3.1319527981456274,
+      "Buy & Hold SPY": 5.533009328924055,
+      "60/40": 3.5673636881749706,
+      "Equal Weight": 2.6327763874282053,
+      "Risk Parity (simplified)": 2.35272553827812
+    },
+    {
+      "date": "2025-01-31",
+      "Regime-Aware Strategy": 3.210204101698068,
+      "Buy & Hold SPY": 5.681605741237004,
+      "60/40": 3.6336444662968006,
+      "Equal Weight": 2.702055849053685,
+      "Risk Parity (simplified)": 2.4049151157170745
+    },
+    {
+      "date": "2025-02-28",
+      "Regime-Aware Strategy": 3.17221337345147,
+      "Buy & Hold SPY": 5.609479253510246,
+      "60/40": 3.6466422936684193,
+      "Equal Weight": 2.722346953941924,
+      "Risk Parity (simplified)": 2.4395296038923946
+    },
+    {
+      "date": "2025-03-31",
+      "Regime-Aware Strategy": 3.1441340779105875,
+      "Buy & Hold SPY": 5.2969229349114455,
+      "60/40": 3.529681771181664,
+      "Equal Weight": 2.7028277128823,
+      "Risk Parity (simplified)": 2.436932956741621
+    },
+    {
+      "date": "2025-04-30",
+      "Regime-Aware Strategy": 3.1977323062025502,
+      "Buy & Hold SPY": 5.25099831355558,
+      "60/40": 3.526179323527961,
+      "Equal Weight": 2.6992898158000567,
+      "Risk Parity (simplified)": 2.4353548095722437
+    },
+    {
+      "date": "2025-05-31",
+      "Regime-Aware Strategy": 3.279092053513136,
+      "Buy & Hold SPY": 5.580996950920213,
+      "60/40": 3.641640499955127,
+      "Equal Weight": 2.769123809215651,
+      "Risk Parity (simplified)": 2.454739218124861
+    },
+    {
+      "date": "2025-06-30",
+      "Regime-Aware Strategy": 3.342675639100641,
+      "Buy & Hold SPY": 5.867782757827455,
+      "60/40": 3.7771893799923326,
+      "Equal Weight": 2.870164995926851,
+      "Risk Parity (simplified)": 2.518996987920934
+    },
+    {
+      "date": "2025-07-31",
+      "Regime-Aware Strategy": 3.3537299526267836,
+      "Buy & Hold SPY": 6.002926882158409,
+      "60/40": 3.820381780940199,
+      "Equal Weight": 2.8861036161850673,
+      "Risk Parity (simplified)": 2.5223614180906475
+    },
+    {
+      "date": "2025-08-31",
+      "Regime-Aware Strategy": 3.407658485942946,
+      "Buy & Hold SPY": 6.126103844536486,
+      "60/40": 3.892577224960387,
+      "Equal Weight": 2.9570579228416483,
+      "Risk Parity (simplified)": 2.575644406496951
+    },
+    {
+      "date": "2025-09-30",
+      "Regime-Aware Strategy": 3.5381895877970986,
+      "Buy & Hold SPY": 6.344318323343111,
+      "60/40": 3.985904566888023,
+      "Equal Weight": 3.0727880884947485,
+      "Risk Parity (simplified)": 2.6531823979777363
+    },
+    {
+      "date": "2025-10-31",
+      "Regime-Aware Strategy": 3.6176742999012146,
+      "Buy & Hold SPY": 6.495550336189979,
+      "60/40": 4.054225897382379,
+      "Equal Weight": 3.1379354410562224,
+      "Risk Parity (simplified)": 2.6987710157687776
+    },
+    {
+      "date": "2025-11-30",
+      "Regime-Aware Strategy": 3.6530983165572626,
+      "Buy & Hold SPY": 6.50821669125759,
+      "60/40": 4.074977688874429,
+      "Equal Weight": 3.1575553371940166,
+      "Risk Parity (simplified)": 2.7113842057820023
+    },
+    {
+      "date": "2025-12-31",
+      "Regime-Aware Strategy": 3.6834330062276663,
+      "Buy & Hold SPY": 6.513407013323052,
+      "60/40": 4.064512587881541,
+      "Equal Weight": 3.163639565410168,
+      "Risk Parity (simplified)": 2.7052642192059415
+    },
+    {
+      "date": "2026-01-31",
+      "Regime-Aware Strategy": 3.8518409646688663,
+      "Buy & Hold SPY": 6.60939983970719,
+      "60/40": 4.096725950916461,
+      "Equal Weight": 3.299338189569153,
+      "Risk Parity (simplified)": 2.7685108197660555
+    },
+    {
+      "date": "2026-02-28",
+      "Regime-Aware Strategy": 3.9467524561653553,
+      "Buy & Hold SPY": 6.552281681638557,
+      "60/40": 4.115942448731355,
+      "Equal Weight": 3.3909909607157664,
+      "Risk Parity (simplified)": 2.83240025031059
+    },
+    {
+      "date": "2026-03-31",
+      "Regime-Aware Strategy": 3.73812486255467,
+      "Buy & Hold SPY": 6.228732851673473,
+      "60/40": 3.9557641068198004,
+      "Equal Weight": 3.270773364973245,
+      "Risk Parity (simplified)": 2.7495083015805877
+    },
+    {
+      "date": "2026-04-30",
+      "Regime-Aware Strategy": 3.9613778971839326,
+      "Buy & Hold SPY": 6.883077973512122,
+      "60/40": 4.202697849119597,
+      "Equal Weight": 3.474417275649736,
+      "Risk Parity (simplified)": 2.8539944821752448
+    },
+    {
+      "date": "2026-05-31",
+      "Regime-Aware Strategy": 3.906151842091324,
+      "Buy & Hold SPY": 7.245305135084045,
+      "60/40": 4.334979223683373,
+      "Equal Weight": 3.5573436595703636,
+      "Risk Parity (simplified)": 2.8970334610116253
+    },
+    {
+      "date": "2026-06-30",
+      "Regime-Aware Strategy": 3.79026333911136,
+      "Buy & Hold SPY": 7.170732350575305,
+      "60/40": 4.312511567992795,
+      "Equal Weight": 3.497374192206398,
+      "Risk Parity (simplified)": 2.875760350555829
+    }
+  ],
+  "latest_allocation": [
+    {
+      "asset": "BIL",
+      "weight": 0.31126381989358176
+    },
+    {
+      "asset": "DBC",
+      "weight": 0.1916587562773328
+    },
+    {
+      "asset": "EEM",
+      "weight": 0.0749302100357664
+    },
+    {
+      "asset": "GLD",
+      "weight": 0.04609217010224538
+    },
+    {
+      "asset": "IWM",
+      "weight": 0.1389863644736654
+    },
+    {
+      "asset": "QQQ",
+      "weight": 0.1626686559314345
+    },
+    {
+      "asset": "SPY",
+      "weight": 0.07440002328597371
+    }
+  ],
+  "regime_counts": [
+    {
+      "regime": "Slowdown",
+      "months": 70
+    },
+    {
+      "regime": "Stagflation",
+      "months": 58
+    },
+    {
+      "regime": "Reflation",
+      "months": 55
+    },
+    {
+      "regime": "Goldilocks",
+      "months": 39
+    }
+  ],
+  "robustness": {
+    "cost_sensitivity": [
+      {
+        "cost_bps": 0,
+        "CAGR": 0.0782245587643013,
+        "Annualized Vol": 0.0810663268358506,
+        "Sharpe": 0.8151085584904969,
+        "Sortino": 0.9484818775643729,
+        "Max Drawdown": -0.1452461687526201,
+        "Calmar": 0.5385653847953236,
+        "Hit Rate": 0.6171171171171171,
+        "avg_monthly_turnover": 0.5513951732933148,
+        "total_turnover": 122.40972847111588
+      },
+      {
+        "cost_bps": 5,
+        "CAGR": 0.0746806422883585,
+        "Annualized Vol": 0.0810552532721989,
+        "Sharpe": 0.7744670739223638,
+        "Sortino": 0.945310673328595,
+        "Max Drawdown": -0.1476462429923903,
+        "Calmar": 0.5058079418397906,
+        "Hit Rate": 0.6036036036036037,
+        "avg_monthly_turnover": 0.5513951732933148,
+        "total_turnover": 122.40972847111588
+      },
+      {
+        "cost_bps": 10,
+        "CAGR": 0.0711466696833582,
+        "Annualized Vol": 0.0810528004515295,
+        "Sharpe": 0.7337311496209572,
+        "Sortino": 0.899436212104352,
+        "Max Drawdown": -0.1500403836802165,
+        "Calmar": 0.4741834693984406,
+        "Hit Rate": 0.5990990990990991,
+        "avg_monthly_turnover": 0.5513951732933148,
+        "total_turnover": 122.40972847111588
+      },
+      {
+        "cost_bps": 20,
+        "CAGR": 0.0641084620420036,
+        "Annualized Vol": 0.0810737574189154,
+        "Sharpe": 0.652027692399104,
+        "Sortino": 0.8216743936280329,
+        "Max Drawdown": -0.1548109154086807,
+        "Calmar": 0.4141081516943787,
+        "Hit Rate": 0.5765765765765766,
+        "avg_monthly_turnover": 0.5513951732933148,
+        "total_turnover": 122.40972847111588
+      }
+    ],
+    "ablation": [
+      {
+        "stage": "A1_inverse_vol_only",
+        "CAGR": 0.0587597989102579,
+        "Annualized Vol": 0.0789636723494537,
+        "Sharpe": 0.6034860766507887,
+        "Sortino": 0.7105343531238877,
+        "Max Drawdown": -0.1865196606663038,
+        "Calmar": 0.3150327354250507,
+        "Hit Rate": 0.6081081081081081,
+        "avg_monthly_turnover": 0.076718087611873,
+        "total_turnover": 17.031415449835816
+      },
+      {
+        "stage": "A2_plus_conditional",
+        "CAGR": 0.0959415668966248,
+        "Annualized Vol": 0.1115105782119576,
+        "Sharpe": 0.7657342204695959,
+        "Sortino": 0.974918614208396,
+        "Max Drawdown": -0.1922935262172463,
+        "Calmar": 0.4989329010911862,
+        "Hit Rate": 0.5990990990990991,
+        "avg_monthly_turnover": 0.6056535454759746,
+        "total_turnover": 134.45508709566636
+      },
+      {
+        "stage": "A3_plus_momentum",
+        "CAGR": 0.097448834296792,
+        "Annualized Vol": 0.1120618300229231,
+        "Sharpe": 0.7747027117390531,
+        "Sortino": 0.9007324667565384,
+        "Max Drawdown": -0.1854447046326035,
+        "Calmar": 0.5254872846860429,
+        "Hit Rate": 0.6036036036036037,
+        "avg_monthly_turnover": 0.6083788044411014,
+        "total_turnover": 135.0600945859245
+      },
+      {
+        "stage": "A4_plus_vix_scaling",
+        "CAGR": 0.0746806422883585,
+        "Annualized Vol": 0.0810552532721989,
+        "Sharpe": 0.7744670739223638,
+        "Sortino": 0.945310673328595,
+        "Max Drawdown": -0.1476462429923903,
+        "Calmar": 0.5058079418397906,
+        "Hit Rate": 0.6036036036036037,
+        "avg_monthly_turnover": 0.5513951732933148,
+        "total_turnover": 122.40972847111588
+      }
+    ],
+    "walk_forward": [
+      {
+        "window": "2008-01-01_to_2015-12-31",
+        "CAGR": 0.0611091746974714,
+        "Annualized Vol": 0.0767057625682152,
+        "Sharpe": 0.7826486686117027,
+        "Sortino": 0.8499945348562615,
+        "Max Drawdown": -0.1279089521708534,
+        "Calmar": 0.4777552599746524,
+        "Hit Rate": 0.5520833333333334,
+        "avg_monthly_turnover": 0.5936329616808848,
+        "total_turnover": 56.98876432136494
+      },
+      {
+        "window": "2016-01-01_to_2019-12-31",
+        "CAGR": 0.0451671874571411,
+        "Annualized Vol": 0.0907434894395303,
+        "Sharpe": 0.4073622370257011,
+        "Sortino": 0.458554619491601,
+        "Max Drawdown": -0.1476462429923906,
+        "Calmar": 0.3059149121692783,
+        "Hit Rate": 0.6041666666666666,
+        "avg_monthly_turnover": 0.6429795605153754,
+        "total_turnover": 30.86301890473802
+      },
+      {
+        "window": "2020-01-01_to_2026-06-30",
+        "CAGR": 0.110490205507951,
+        "Annualized Vol": 0.0801468679427435,
+        "Sharpe": 1.0181754787931232,
+        "Sortino": 1.514727323242296,
+        "Max Drawdown": -0.0845867035775903,
+        "Calmar": 1.3062360966295343,
+        "Hit Rate": 0.6666666666666666,
+        "avg_monthly_turnover": 0.4430505800642683,
+        "total_turnover": 34.55794524501293
+      }
+    ],
+    "bootstrap": [
+      {
+        "metric": "CAGR",
+        "point_estimate": 0.0746806422883585,
+        "ci_low": 0.046531999323844,
+        "ci_high": 0.1104624291367246
+      },
+      {
+        "metric": "Sharpe",
+        "point_estimate": 0.7744670739223638,
+        "ci_low": 0.4454080793447991,
+        "ci_high": 1.2496699007214307
+      },
+      {
+        "metric": "Max Drawdown",
+        "point_estimate": -0.1476462429923903,
+        "ci_low": -0.2307891952893341,
+        "ci_high": -0.0857283905732455
+      },
+      {
+        "metric": "Max Drawdown vs 60/40 (diff)",
+        "point_estimate": 0.1279939649680512,
+        "ci_low": -0.0277333610950278,
+        "ci_high": 0.2048714146334938
+      },
+      {
+        "metric": "Sharpe vs 60/40 (diff)",
+        "point_estimate": 0.0385593175213441,
+        "ci_low": -0.350309462679977,
+        "ci_high": 0.4300143914376091
+      }
+    ],
+    "transitions": [
+      {
+        "horizon_months": 1,
+        "n_events": 73,
+        "A2_mean_cumulative_return": 0.007080171729898,
+        "A3_mean_cumulative_return": 0.0085000508191441,
+        "momentum_mean_difference": 0.001419879089246,
+        "momentum_win_rate": 0.547945205479452,
+        "ci_low": -0.0024154788964402,
+        "ci_high": 0.005069281394894
+      },
+      {
+        "horizon_months": 3,
+        "n_events": 71,
+        "A2_mean_cumulative_return": 0.0293052576467963,
+        "A3_mean_cumulative_return": 0.0311513372361446,
+        "momentum_mean_difference": 0.0018460795893482,
+        "momentum_win_rate": 0.5352112676056338,
+        "ci_low": -0.005211259242392,
+        "ci_high": 0.008650825650125
+      },
+      {
+        "horizon_months": 6,
+        "n_events": 70,
+        "A2_mean_cumulative_return": 0.0564671913106271,
+        "A3_mean_cumulative_return": 0.0590680406517145,
+        "momentum_mean_difference": 0.0026008493410874,
+        "momentum_win_rate": 0.5714285714285714,
+        "ci_low": -0.0076276480816453,
+        "ci_high": 0.0124544270728833
+      }
+    ]
+  },
+  "paper_portfolio": {
+    "canonical_signal_count": 1,
+    "latest": {
+      "snapshot_id": "9897215af379361c",
+      "recorded_at_utc": "2026-07-24T07:11:27.657620+00:00",
+      "signal_month": "2026-06-30",
+      "market_data_through": "2026-07-23",
+      "regime": "Reflation",
+      "config_sha256": "68a66dbe02f4c7dbda4b04a1658ba320e2e6f0f7e2bff8e09c2296dfa9121520",
+      "BIL": 0.311263802619,
+      "DBC": 0.191658680154,
+      "EEM": 0.074930198486,
+      "EFA": 0.0,
+      "GLD": 0.046092186806,
+      "IEF": 0.0,
+      "IWM": 0.138986082259,
+      "QQQ": 0.162668785463,
+      "SPY": 0.074400264212,
+      "TIP": 0.0,
+      "TLT": 0.0
+    }
+  }
+}

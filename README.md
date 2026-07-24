@@ -1,5 +1,8 @@
 # Regime-Aware Multi-Asset Portfolio Research System
 
+> **Interactive research site:**  
+> https://regime-aware-portfolio.wanggaga3.chatgpt.site
+>
 > 最新运行结果的中文版本见
 > [中文研究摘要](reports/研究报告_中文.md)。
 >
@@ -55,9 +58,21 @@ regime-aware-portfolio/
 │   └── reporting/      charts.py
 ├── tests/              point-in-time / no-lookahead correctness tests
 ├── app/                streamlit_app.py
+├── website/            public TypeScript research site + generated data snapshot
 ├── reports/            research_report.md — generated from latest run
 └── docs/               research_plan.md
 ```
+
+## Monthly research refresh
+
+The public repository includes a scheduled GitHub Actions workflow that runs
+on the second day of every month (Asia/Singapore), after the prior calendar
+month is complete. It reruns the full pipeline, executes the test suite, exports
+`website/public/research-data.json`, and commits only verified artifacts.
+
+The same workflow can be started manually from the **Actions** tab. If a data
+download, pipeline stage, or test fails, the workflow stops before committing,
+so the last verified public snapshot remains intact.
 
 ## Point-in-time discipline
 

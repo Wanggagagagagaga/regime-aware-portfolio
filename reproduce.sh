@@ -10,6 +10,9 @@ python3 -m src.pipeline.run_backtest --config config/strategy.yaml
 python3 -m src.pipeline.run_robustness --config config/strategy.yaml
 python3 -m src.pipeline.record_paper_signal --config config/strategy.yaml
 python3 -m src.reporting.build_report
+if [ -d website/public ]; then
+  python3 -m src.reporting.export_website_data
+fi
 python3 -m pytest -q
 
 echo ""
